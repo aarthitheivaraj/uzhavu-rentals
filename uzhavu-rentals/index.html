@@ -1,0 +1,1070 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>html{color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Uzhavu Rentals</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Hanken+Grotesk:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: a furrow-striped hero with the login card beside it; after login, a tab bar over card grids (equipment cards, booking rows, admin tables). */
+:root{
+  --bg:#F1F5EC; --surface:#FFFFFF; --surface2:#E7EEE1; --fg:#13241A; --muted:#546659; --line:#D2DCCB;
+  --brand:#1D5A3B; --brand-fg:#FFFFFF; --accent:#E4A90C; --accent-fg:#261B00;
+  --hero:#1B4A33; --hero-fg:#F2F7EF;
+  --sky:#DDEBD8; --soil:#8C6B49; --tire:#27312B; --hub:#CBD5CD; --glass:#BFE0EE;
+  --good:#1B7443; --good-bg:#DDF0E3; --warn:#85570A; --warn-bg:#FBEFCF; --bad:#B02A22; --bad-bg:#F8DEDB; --info:#2D5E8C; --info-bg:#DEE9F4;
+  --display:'Bricolage Grotesque','Noto Sans Tamil','Noto Sans Devanagari','Noto Sans Telugu',system-ui,sans-serif;
+  --body:'Hanken Grotesk','Noto Sans Tamil','Noto Sans Devanagari','Noto Sans Telugu',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0D1711; --surface:#15231A; --surface2:#1C2E22; --fg:#E5EEE7; --muted:#9BB0A1; --line:#2B3F31;
+  --brand:#63C690; --brand-fg:#08170E; --accent:#F0BE35; --accent-fg:#261B00; --hero:#153325; --hero-fg:#EEF6EF;
+  --good:#67CF92; --good-bg:#17382A; --warn:#EBB84A; --warn-bg:#3A2E10; --bad:#F08A82; --bad-bg:#3F1B18; --info:#8DB9E6; --info-bg:#1B3045; --sky:#1E3326; --soil:#5C4630; --tire:#0B110D; --hub:#8FA196; --glass:#35566A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0D1711; --surface:#15231A; --surface2:#1C2E22; --fg:#E5EEE7; --muted:#9BB0A1; --line:#2B3F31;
+  --brand:#63C690; --brand-fg:#08170E; --accent:#F0BE35; --accent-fg:#261B00; --hero:#153325; --hero-fg:#EEF6EF;
+  --good:#67CF92; --good-bg:#17382A; --warn:#EBB84A; --warn-bg:#3A2E10; --bad:#F08A82; --bad-bg:#3F1B18; --info:#8DB9E6; --info-bg:#1B3045; --sky:#1E3326; --soil:#5C4630; --tire:#0B110D; --hub:#8FA196; --glass:#35566A; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.55}
+html:not([lang="en"]) body{line-height:1.75}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+h1,h2,h3{font-family:var(--display);line-height:1.18;margin:0;text-wrap:balance;font-weight:700}
+html:not([lang="en"]) h1,html:not([lang="en"]) h2,html:not([lang="en"]) h3{line-height:1.35}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.topin{display:flex;align-items:center;gap:10px 14px;min-height:58px;flex-wrap:wrap;padding-block:8px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:1.2rem}
+.logo svg{width:30px;height:30px;flex:none}
+.sp{flex:1}
+.who{font-size:.9rem;color:var(--muted);min-width:0;overflow-wrap:anywhere}
+.who b{color:var(--fg);font-weight:600}
+
+/* controls */
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:600;font-size:.92rem;min-height:40px}
+.btn:hover{background:var(--surface2)}
+.btn.primary{background:var(--brand);color:var(--brand-fg);border-color:var(--brand)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.danger{color:var(--bad)}
+.btn.sm{min-height:34px;padding:5px 11px;font-size:.85rem}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:transparent;padding:7px 14px;cursor:pointer;font-weight:600;font-size:.9rem;min-height:38px}
+.seg button[aria-pressed="true"]{background:var(--brand);color:var(--brand-fg)}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field label,.lbl{font-size:.8rem;font-weight:600;color:var(--muted);letter-spacing:.02em}
+input,select,textarea{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:9px 11px;min-height:42px;width:100%;min-width:0}
+textarea{min-height:84px;resize:vertical}
+input[type=range]{padding:0;min-height:42px;accent-color:var(--brand)}
+.err{color:var(--bad);background:var(--bad-bg);border-radius:8px;padding:9px 12px;font-size:.9rem}
+
+/* hero + auth */
+.hero{background:var(--hero);color:var(--hero-fg);background-image:repeating-linear-gradient(-8deg,rgba(255,255,255,.055) 0 2px,transparent 2px 26px)}
+.herogrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:36px;padding-block:36px 30px;align-items:start}
+.herotxt h1{font-size:clamp(1.9rem,4.4vw,3.1rem);letter-spacing:-.01em}
+html:not([lang="en"]) .herotxt h1{font-size:clamp(1.7rem,3.8vw,2.6rem)}
+.herotxt .lead{margin-top:14px;font-size:1.05rem;max-width:52ch;opacity:.92}
+.points{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:16px;max-width:54ch}
+.points li{display:grid;gap:2px;padding-left:16px;border-left:4px solid var(--accent)}
+.points strong{font-family:var(--display);font-size:1.05rem}
+.points span{opacity:.88;font-size:.95rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;color:var(--fg)}
+.auth{padding:20px;display:grid;gap:14px}
+.auth h2{font-size:1.3rem}
+.authform{display:grid;gap:12px}
+.demo{border-top:1px dashed var(--line);padding-top:12px;display:grid;gap:6px;font-size:.85rem}
+.demo .drow{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.demo code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8rem;color:var(--muted);overflow-wrap:anywhere}
+.note{font-size:.85rem;color:var(--muted)}
+
+/* equipment pictures + hero showcase */
+.thumb{aspect-ratio:8/5;overflow:hidden;border-radius:10px;background:var(--sky);border:1px solid var(--line)}
+.thumb svg,.thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.modal .thumb{aspect-ratio:16/7}
+.mini{width:84px;aspect-ratio:8/5;overflow:hidden;border-radius:6px;border:1px solid var(--line);background:var(--sky)}
+.mini svg,.mini img{display:block;width:100%;height:100%;object-fit:cover}
+.thumb img,.mini img{object-fit:contain}
+.modal .thumb.full{aspect-ratio:8/5}
+.showcase{position:relative;margin-top:26px;aspect-ratio:8/5;max-width:620px;border-radius:16px;overflow:hidden;background:var(--sky);border:3px solid rgba(255,255,255,.2)}
+.slide{position:absolute;inset:0;margin:0;opacity:0;animation:slide 27s var(--d,0s) infinite}
+.slide svg{display:block;width:100%;height:100%}
+.slide figcaption{position:absolute;left:12px;bottom:12px;background:var(--surface);color:var(--fg);font-family:var(--display);font-weight:700;padding:5px 13px;border-radius:6px 13px 6px 13px;font-size:.95rem}
+.slide .mach{animation:drift 27s var(--d,0s) infinite ease-in-out}
+.spin,.rotor{transform-box:fill-box;transform-origin:center}
+.showcase .spin{animation:spin 2.2s linear infinite}
+.showcase .rotor{animation:flick .12s linear infinite alternate}
+.showcase .furrow{animation:furrow 1.6s linear infinite}
+@keyframes slide{0%{opacity:0}2.5%{opacity:1}11%{opacity:1}13.5%{opacity:0}100%{opacity:0}}
+@keyframes drift{0%{transform:translateX(-16px)}13%{transform:translateX(16px)}100%{transform:translateX(16px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes flick{from{transform:scaleX(.55)}to{transform:scaleX(1)}}
+@keyframes furrow{to{transform:translateX(-40px)}}
+textarea{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:9px 11px;width:100%;min-width:0;min-height:84px;resize:vertical}
+.qrow{display:flex;gap:8px}
+.qrow .btn{padding:0 12px;display:inline-flex;align-items:center}
+.opt{display:flex;gap:10px;align-items:flex-start;font-size:.92rem;cursor:pointer}
+.opt input{width:auto;min-height:0;margin-top:4px;accent-color:var(--brand)}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:.74rem;font-weight:600;border:1px solid var(--line);border-radius:99px;padding:2px 9px;color:var(--muted)}
+.sms{padding:12px 14px;display:grid;gap:6px;border-radius:12px 12px 12px 3px;max-width:600px}
+.sms p{overflow-wrap:anywhere}
+.inv{display:grid}
+.inv .r{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px solid var(--line)}
+.inv .r span:first-child{color:var(--muted)}
+.inv .r span:last-child{text-align:right;overflow-wrap:anywhere;font-weight:600}
+.bars.money .bar{grid-template-columns:110px minmax(0,1fr) 86px}
+.bars.money .bar b{text-align:right}
+.photoField{display:grid;gap:8px;grid-column:1/-1}
+.photoRow{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.pricebox{border:1px dashed var(--brand);border-radius:10px;padding:10px 14px;display:grid;gap:4px;background:var(--surface2)}
+.pricebox b{font-family:var(--display);font-size:1.5rem}
+html,body{height:100%}
+#app{min-height:100%;display:flex;flex-direction:column}
+#app>*{width:100%}
+main.hero{flex:1;display:flex;align-items:center}
+main.hero>.wrap{width:100%}
+.hint{font-size:.85rem;padding:9px 12px;border-radius:8px}
+.hint.warn{background:var(--warn-bg);color:var(--warn)}
+.hint.ok{background:var(--good-bg);color:var(--good)}
+.proofimg{max-width:180px;max-height:120px;border-radius:8px;border:1px solid var(--line);object-fit:contain;background:var(--sky)}
+
+/* dashboards */
+.tabs{background:var(--surface);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:4px;overflow-x:auto}
+.tabs button{border:0;background:transparent;padding:13px 14px;font-weight:600;cursor:pointer;border-bottom:3px solid transparent;color:var(--muted);white-space:nowrap}
+.tabs button[aria-current="page"]{color:var(--fg);border-bottom-color:var(--accent)}
+main.dash{padding-block:22px 28px;display:grid;gap:18px}
+.filters{padding:16px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.countline{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.eq{padding:16px;display:grid;gap:10px;align-content:start}
+.eq h3{font-size:1.1rem}
+.eqtop{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.chip{font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--brand);background:var(--surface2);border-radius:6px;padding:3px 8px}
+html:not([lang="en"]) .chip{text-transform:none;letter-spacing:0}
+.meta{display:flex;gap:14px;flex-wrap:wrap;font-size:.88rem;color:var(--muted)}
+.meta b{color:var(--fg);font-weight:600}
+.eqfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:4px}
+.price{display:inline-flex;align-items:baseline;gap:4px;background:var(--accent);color:var(--accent-fg);padding:5px 11px;border-radius:6px 14px 6px 14px;font-family:var(--display);font-weight:800;font-size:1.25rem}
+.price small{font-family:var(--body);font-weight:600;font-size:.78rem}
+.dot{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:600}
+.dot::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.dot.on{color:var(--good)}.dot.off{color:var(--muted)}
+.pill{display:inline-block;font-size:.78rem;font-weight:700;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.pill.warn{background:var(--warn-bg);color:var(--warn)}.pill.info{background:var(--info-bg);color:var(--info)}
+.pill.good{background:var(--good-bg);color:var(--good)}.pill.bad{background:var(--bad-bg);color:var(--bad)}
+.list{display:grid;gap:12px}
+.brow{padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:start}
+.brow h3{font-size:1.02rem}
+.brow .right{text-align:right;display:grid;gap:6px;justify-items:end}
+.brow .acts{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.stars{display:inline-flex;gap:2px}
+.stars button{border:0;background:transparent;cursor:pointer;font-size:1.35rem;line-height:1;padding:2px;color:var(--line)}
+.stars button.on,.stars span.on{color:var(--accent)}
+.stars span{font-size:1.2rem;color:var(--line)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.tile{padding:14px 16px;display:grid;gap:2px}
+.tile b{font-family:var(--display);font-size:1.7rem;font-weight:800}
+.tile span{font-size:.82rem;color:var(--muted);font-weight:600}
+.panel{padding:16px;display:grid;gap:12px}
+.panel h2{font-size:1.15rem}
+.addform{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:end}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th{text-align:left;font-size:.78rem;color:var(--muted);letter-spacing:.03em;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:130px minmax(0,1fr) 28px;gap:10px;align-items:center;font-size:.88rem}
+.bar i{display:block;height:12px;border-radius:3px;background:var(--brand)}
+.empty{padding:26px;text-align:center;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding-block:16px;font-size:.82rem;color:var(--muted)}
+
+/* modal */
+.ov{position:fixed;inset:0;z-index:40;background:rgba(6,16,10,.55);display:flex;align-items:flex-end;justify-content:center;padding:0}
+.modal{background:var(--surface);color:var(--fg);width:min(560px,100%);max-height:92%;overflow-y:auto;border-radius:16px 16px 0 0;border:1px solid var(--line);display:grid;gap:0}
+.mh{display:flex;justify-content:space-between;gap:10px;align-items:start;padding:16px 18px 6px}
+.mh h2{font-size:1.25rem}
+.mb{padding:8px 18px 16px;display:grid;gap:14px}
+.mf{padding:12px 18px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.row3{display:grid;grid-template-columns:1.3fr 1fr .8fr;gap:10px}
+.strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.day{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:5px 2px;cursor:pointer;display:grid;justify-items:center;line-height:1.2;min-height:50px}
+.day span{font-size:.7rem;color:var(--muted)}
+.day b{font-size:1rem}
+.day.busy{background:repeating-linear-gradient(135deg,var(--bad-bg) 0 4px,transparent 4px 8px);border-color:var(--bad)}
+.day.sel{outline:3px solid var(--brand);outline-offset:1px}
+.legend{display:flex;gap:14px;font-size:.78rem;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--line);vertical-align:-1px;margin-right:5px}
+.legend i.b{background:var(--bad-bg);border-color:var(--bad)}
+.calc{border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:6px}
+.calc div{display:flex;justify-content:space-between;gap:10px}
+.calc .tot{border-top:1px dashed var(--line);padding-top:8px;font-weight:700;font-size:1.05rem}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:50;background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600;font-size:.9rem;max-width:calc(100% - 32px)}
+
+@media (max-width:820px){
+  .herogrid{grid-template-columns:minmax(0,1fr);padding-block:24px 24px}
+  .filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .addform{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:520px){
+  .filters{grid-template-columns:minmax(0,1fr)}
+  .brow{grid-template-columns:minmax(0,1fr)}
+  .brow .right{text-align:left;justify-items:start}
+  .row3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .row3 .field:first-child{grid-column:1/-1}
+  .bar{grid-template-columns:96px minmax(0,1fr) 24px}
+  .bars.money .bar{grid-template-columns:78px minmax(0,1fr) 74px}
+}
+@media (min-width:700px){.ov{align-items:center;padding:16px}.modal{border-radius:16px;max-height:90%}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.slide:first-child{opacity:1}}
+</style>
+
+</head>
+<body>
+<div id="app"></div>
+<div id="modal"></div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+(function(){
+'use strict';
+
+/* ---------- reference data ---------- */
+var TOWNS=[
+ {id:'chn',en:'Chennai',ta:'சென்னை',lat:13.0827,lng:80.2707},
+ {id:'cbe',en:'Coimbatore',ta:'கோயம்புத்தூர்',lat:11.0168,lng:76.9558},
+ {id:'mdu',en:'Madurai',ta:'மதுரை',lat:9.9252,lng:78.1198},
+ {id:'tri',en:'Tiruchirappalli',ta:'திருச்சிராப்பள்ளி',lat:10.7905,lng:78.7047},
+ {id:'slm',en:'Salem',ta:'சேலம்',lat:11.6643,lng:78.1460},
+ {id:'tnj',en:'Thanjavur',ta:'தஞ்சாவூர்',lat:10.7870,lng:79.1378},
+ {id:'erd',en:'Erode',ta:'ஈரோடு',lat:11.3410,lng:77.7172},
+ {id:'vlr',en:'Vellore',ta:'வேலூர்',lat:12.9165,lng:79.1325},
+ {id:'tvl',en:'Tirunelveli',ta:'திருநெல்வேலி',lat:8.7139,lng:77.7567},
+ {id:'kmb',en:'Kumbakonam',ta:'கும்பகோணம்',lat:10.9602,lng:79.3845},
+ {id:'dgl',en:'Dindigul',ta:'திண்டுக்கல்',lat:10.3673,lng:77.9803},
+ {id:'vpm',en:'Villupuram',ta:'விழுப்புரம்',lat:11.9401,lng:79.4861},
+ {id:'ngp',en:'Nagapattinam',ta:'நாகப்பட்டினம்',lat:10.7672,lng:79.8449},
+ {id:'krr',en:'Karur',ta:'கரூர்',lat:10.9601,lng:78.0766},
+ {id:'nmk',en:'Namakkal',ta:'நாமக்கல்',lat:11.2189,lng:78.1677}
+];
+var CATS={
+ tractor:{en:'Tractor',ta:'டிராக்டர்'},
+ harvester:{en:'Harvester',ta:'அறுவடை இயந்திரம்'},
+ rotavator:{en:'Rotavator',ta:'ரோட்டவேட்டர்'},
+ plough:{en:'Plough / Tiller',ta:'கலப்பை / டில்லர்'},
+ sprayer:{en:'Sprayer / Drone',ta:'தெளிப்பான் / ட்ரோன்'},
+ seeder:{en:'Seed drill',ta:'விதைப்பு இயந்திரம்'},
+ transplanter:{en:'Transplanter',ta:'நாற்று நடும் இயந்திரம்'},
+ pump:{en:'Water pump',ta:'நீர் இறைப்பான்'},
+ thresher:{en:'Thresher',ta:'கதிரடிக்கும் இயந்திரம்'}
+};
+var T={
+en:{
+ appName:'Uzhavu Rentals',
+ tagline:'Rent farm equipment from owners near you',
+ heroSub:'Farmers and equipment owners on one platform. Search by distance, see the hourly price, then book and pay online.',
+ p1h:'Nearest first',p1:'Pick your town and a radius. Results are sorted by distance.',
+ p2h:'Hourly price upfront',p2:'Every listing shows its rate per hour and the full total before you pay.',
+ p3h:'Book and pay online',p3:'Check free days, pay by UPI or card, then follow the owner\'s confirmation.',
+ roleFarmer:'Farmer',roleVendor:'Vendor',roleAdmin:'Admin',
+ login:'Log in',register:'Create account',logout:'Log out',
+ haveAcc:'Already have an account? Log in',noAcc:'New here? Create an account',
+ name:'Full name',idLabel:'Phone or email',password:'Password',town:'Town / district',
+ demoTitle:'Demo accounts',fill:'Fill',
+ loginErr:'Phone/email or password is incorrect.',blocked:'This account is blocked. Contact the admin.',
+ exists:'An account with this phone or email already exists.',fillAll:'Fill all fields. The password needs 6 or more characters.',
+ vendorNote:'Vendor accounts are approved by the admin before listing equipment.',
+ hello:'Hello, {name}',
+ tabFind:'Find equipment',tabBookings:'My bookings',
+ yourLoc:'Your location',radius:'Within {km} km',category:'Equipment type',all:'All types',searchPh:'Search by name',searchLbl:'Search',
+ results:'{n} found near {town}',noResults:'Nothing within this distance. Increase the radius or try another type.',
+ sortNote:'Nearest first. Distances are straight-line estimates.',
+ perHour:'/hour',kmAway:'{km} km away',noReviews:'No reviews yet',available:'Available',unavailable:'Not available',book:'Book',owner:'Owner',
+ bookTitle:'Book {name}',date:'Date',startTime:'Start time',hours:'Hours',availability:'Next 14 days',
+ legendFree:'Free',legendBooked:'Booked',bookedSlots:'Already booked on this date:',priceCalc:'Price',
+ rentalLine:'{h} h × {r}',fee:'Service fee (3%)',total:'Total',continuePay:'Continue to payment',back:'Back',close:'Close',
+ errPast:'Choose a date and start time that have not passed.',errHours:'Choose 1 to 12 hours.',
+ errEnd:'A booking must end by midnight. Reduce the hours or start earlier.',
+ errClash:'This time overlaps an existing booking. Pick another time or date.',errNotAvail:'The owner has paused this listing.',
+ payTitle:'Payment',upi:'UPI',card:'Card',upiId:'UPI ID',cardNo:'Card number',expiry:'Expiry (MM/YY)',cvv:'CVV',
+ payNow:'Pay {amt}',processing:'Processing payment…',
+ demoPay:'Demo payment. No real money is charged. A live site would use a gateway such as Razorpay.',
+ errUpi:'Enter a valid UPI ID, like name@bank.',errCard:'Check the card number, expiry and CVV.',
+ paidTitle:'Booking placed',paidMsg:'Payment received. The owner will confirm shortly. Booking ID {id}.',viewBookings:'View my bookings',
+ st_pending:'Awaiting owner',st_confirmed:'Confirmed',st_completed:'Completed',st_rejected:'Rejected',st_cancelled:'Cancelled',
+ noBookings:'No bookings yet.',cancelBooking:'Cancel',refund:'{amt} will be refunded to your payment method (demo).',
+ rateIt:'Rate this rental',paid:'Paid',
+ vStatReq:'Pending requests',vStatEq:'Listings',vStatEarn:'Earnings',vStatBook:'Bookings',
+ tabRequests:'Booking requests',tabListings:'My equipment',accept:'Accept',reject:'Reject',markDone:'Mark completed',farmer:'Farmer',
+ addEq:'Add equipment',eqName:'Equipment name',eqArea:'Village or area',eqRate:'Rate per hour (₹)',save:'Save listing',
+ pause:'Pause',resume:'Resume',remove:'Remove',noReq:'No requests yet.',noListings:'No equipment listed yet.',
+ pendingApproval:'Your vendor account is waiting for admin approval. You can list equipment once it is approved.',
+ errEq:'Enter a name, an area and a rate between ₹50 and ₹10,000.',listed:'Listing added.',
+ tabOverview:'Overview',tabUsers:'Users',tabEquipment:'Listings',tabAllBookings:'Bookings',
+ aFarmers:'Farmers',aVendors:'Vendors',aBookings:'Bookings',aRevenue:'Platform fees',
+ approvals:'Vendor approvals',noApprovals:'No vendors are waiting.',approve:'Approve',block:'Block',unblock:'Unblock',
+ byCategory:'Bookings by equipment type',role:'Role',status:'Status',active:'Active',blockedS:'Blocked',pendingS:'Pending approval',
+ resetDemo:'Reset demo data',amount:'Amount',equipment:'Equipment',when:'When',vendor:'Vendor',rate:'Rate',contact:'Contact',
+ foot:'Cloud Computing project. Sample data and simulated payments, stored in this browser only.',
+ done:'Done.',reset:'Demo data restored.',
+ ePhoto:'Equipment photo',photoHint:'Optional. Without a photo, a picture of the equipment type is shown.',
+ storageFull:'Browser storage is full. The photo was not saved. Try a smaller photo.',showAlt:'Farm equipment available to rent',changePhoto:'Change photo',removePhoto:'Remove photo'
+},
+ta:{
+ appName:'உழவு வாடகை',
+ tagline:'உங்கள் அருகிலுள்ள உரிமையாளர்களிடம் வேளாண் கருவிகளை வாடகைக்கு எடுங்கள்',
+ heroSub:'விவசாயிகளும் கருவி உரிமையாளர்களும் ஒரே தளத்தில். தூரம் வாரியாகத் தேடுங்கள், மணிநேர வாடகையைப் பாருங்கள், ஆன்லைனில் பதிவு செய்து பணம் செலுத்துங்கள்.',
+ p1h:'அருகிலுள்ளவை முதலில்',p1:'உங்கள் நகரத்தையும் தூரத்தையும் தேர்வு செய்யுங்கள். முடிவுகள் தூர வரிசையில் வரும்.',
+ p2h:'மணிநேர வாடகை முன்கூட்டியே',p2:'ஒவ்வொரு பட்டியலிலும் மணிநேர வாடகையும் பணம் செலுத்தும் முன் மொத்தத் தொகையும் தெரியும்.',
+ p3h:'ஆன்லைனில் பதிவு, கட்டணம்',p3:'காலி நாட்களைப் பார்த்து, UPI அல்லது அட்டையில் செலுத்தி, உரிமையாளரின் உறுதிப்படுத்தலைப் பின்தொடருங்கள்.',
+ roleFarmer:'விவசாயி',roleVendor:'உரிமையாளர்',roleAdmin:'நிர்வாகி',
+ login:'உள்நுழை',register:'கணக்கை உருவாக்கு',logout:'வெளியேறு',
+ haveAcc:'ஏற்கெனவே கணக்கு உள்ளதா? உள்நுழை',noAcc:'புதியவரா? கணக்கை உருவாக்குங்கள்',
+ name:'முழு பெயர்',idLabel:'தொலைபேசி அல்லது மின்னஞ்சல்',password:'கடவுச்சொல்',town:'நகரம் / மாவட்டம்',
+ demoTitle:'டெமோ கணக்குகள்',fill:'நிரப்பு',
+ loginErr:'தொலைபேசி/மின்னஞ்சல் அல்லது கடவுச்சொல் தவறு.',blocked:'இந்தக் கணக்கு தடுக்கப்பட்டுள்ளது. நிர்வாகியைத் தொடர்பு கொள்ளுங்கள்.',
+ exists:'இந்த தொலைபேசி அல்லது மின்னஞ்சலில் ஏற்கெனவே கணக்கு உள்ளது.',fillAll:'அனைத்து புலங்களையும் நிரப்புங்கள். கடவுச்சொல் குறைந்தது 6 எழுத்துகள் இருக்க வேண்டும்.',
+ vendorNote:'கருவிகளைப் பட்டியலிடும் முன் உரிமையாளர் கணக்குகளை நிர்வாகி அங்கீகரிப்பார்.',
+ hello:'வணக்கம், {name}',
+ tabFind:'கருவிகளைத் தேடு',tabBookings:'என் முன்பதிவுகள்',
+ yourLoc:'உங்கள் இடம்',radius:'{km} கி.மீ. தூரத்திற்குள்',category:'கருவி வகை',all:'அனைத்து வகைகள்',searchPh:'பெயர் மூலம் தேடு',searchLbl:'தேடல்',
+ results:'{town} அருகே {n} கிடைத்தன',noResults:'இந்த தூரத்தில் எதுவும் இல்லை. தூரத்தை அதிகரிக்கவும் அல்லது வேறு வகையைத் தேர்ந்தெடுக்கவும்.',
+ sortNote:'அருகிலுள்ளவை முதலில். தூரங்கள் நேர்கோட்டு மதிப்பீடு.',
+ perHour:'/மணி',kmAway:'{km} கி.மீ. தொலைவு',noReviews:'மதிப்புரை இல்லை',available:'கிடைக்கும்',unavailable:'கிடைக்காது',book:'முன்பதிவு',owner:'உரிமையாளர்',
+ bookTitle:'{name} முன்பதிவு',date:'தேதி',startTime:'தொடக்க நேரம்',hours:'மணி நேரம்',availability:'அடுத்த 14 நாட்கள்',
+ legendFree:'காலி',legendBooked:'முன்பதிவு',bookedSlots:'இந்தத் தேதியில் ஏற்கெனவே முன்பதிவு:',priceCalc:'கட்டணம்',
+ rentalLine:'{h} மணி × {r}',fee:'சேவைக் கட்டணம் (3%)',total:'மொத்தம்',continuePay:'பணம் செலுத்தத் தொடரவும்',back:'பின்செல்',close:'மூடு',
+ errPast:'கடந்து போகாத தேதியையும் தொடக்க நேரத்தையும் தேர்ந்தெடுக்கவும்.',errHours:'1 முதல் 12 மணி நேரம் வரை தேர்ந்தெடுக்கவும்.',
+ errEnd:'முன்பதிவு நள்ளிரவுக்குள் முடிய வேண்டும். மணி நேரத்தைக் குறைக்கவும் அல்லது முன்னதாகத் தொடங்கவும்.',
+ errClash:'இந்த நேரம் ஏற்கெனவே உள்ள முன்பதிவுடன் மோதுகிறது. வேறு நேரம் அல்லது தேதியைத் தேர்ந்தெடுக்கவும்.',errNotAvail:'உரிமையாளர் இந்தப் பட்டியலை நிறுத்தி வைத்துள்ளார்.',
+ payTitle:'பணம் செலுத்துதல்',upi:'UPI',card:'அட்டை',upiId:'UPI ஐடி',cardNo:'அட்டை எண்',expiry:'காலாவதி (MM/YY)',cvv:'CVV',
+ payNow:'{amt} செலுத்து',processing:'பணம் செலுத்தப்படுகிறது…',
+ demoPay:'டெமோ கட்டணம். உண்மையான பணம் எடுக்கப்படாது. நேரடி தளத்தில் Razorpay போன்ற கட்டண நுழைவாயில் பயன்படுத்தப்படும்.',
+ errUpi:'சரியான UPI ஐடியை உள்ளிடவும், எ.கா. name@bank.',errCard:'அட்டை எண், காலாவதி, CVV ஐச் சரிபார்க்கவும்.',
+ paidTitle:'முன்பதிவு செய்யப்பட்டது',paidMsg:'பணம் பெறப்பட்டது. உரிமையாளர் விரைவில் உறுதிப்படுத்துவார். முன்பதிவு எண் {id}.',viewBookings:'என் முன்பதிவுகளைப் பார்',
+ st_pending:'உரிமையாளர் உறுதிக்காக',st_confirmed:'உறுதியானது',st_completed:'முடிந்தது',st_rejected:'நிராகரிக்கப்பட்டது',st_cancelled:'ரத்து செய்யப்பட்டது',
+ noBookings:'இதுவரை முன்பதிவுகள் இல்லை.',cancelBooking:'ரத்து செய்',refund:'{amt} உங்கள் கட்டண முறைக்குத் திருப்பி அளிக்கப்படும் (டெமோ).',
+ rateIt:'இந்த வாடகையை மதிப்பிடுங்கள்',paid:'செலுத்தியது',
+ vStatReq:'நிலுவை கோரிக்கைகள்',vStatEq:'பட்டியல்கள்',vStatEarn:'வருவாய்',vStatBook:'முன்பதிவுகள்',
+ tabRequests:'முன்பதிவு கோரிக்கைகள்',tabListings:'என் கருவிகள்',accept:'ஏற்கவும்',reject:'நிராகரி',markDone:'முடிந்தது எனக் குறி',farmer:'விவசாயி',
+ addEq:'கருவியைச் சேர்',eqName:'கருவியின் பெயர்',eqArea:'கிராமம் அல்லது பகுதி',eqRate:'மணிநேர வாடகை (₹)',save:'பட்டியலைச் சேமி',
+ pause:'நிறுத்து',resume:'தொடங்கு',remove:'நீக்கு',noReq:'கோரிக்கைகள் இல்லை.',noListings:'இன்னும் கருவிகள் பட்டியலிடப்படவில்லை.',
+ pendingApproval:'உங்கள் கணக்கு நிர்வாகியின் அங்கீகாரத்திற்காகக் காத்திருக்கிறது. அங்கீகாரம் கிடைத்ததும் கருவிகளைப் பட்டியலிடலாம்.',
+ errEq:'பெயர், பகுதி, ₹50 முதல் ₹10,000 வரையிலான வாடகை ஆகியவற்றை உள்ளிடுங்கள்.',listed:'பட்டியல் சேர்க்கப்பட்டது.',
+ tabOverview:'மேலோட்டம்',tabUsers:'பயனர்கள்',tabEquipment:'பட்டியல்கள்',tabAllBookings:'முன்பதிவுகள்',
+ aFarmers:'விவசாயிகள்',aVendors:'உரிமையாளர்கள்',aBookings:'முன்பதிவுகள்',aRevenue:'தளக் கட்டணம்',
+ approvals:'உரிமையாளர் அங்கீகாரம்',noApprovals:'காத்திருக்கும் உரிமையாளர்கள் இல்லை.',approve:'அங்கீகரி',block:'தடு',unblock:'தடையை நீக்கு',
+ byCategory:'கருவி வகை வாரியாக முன்பதிவுகள்',role:'பங்கு',status:'நிலை',active:'செயலில்',blockedS:'தடுக்கப்பட்டது',pendingS:'அங்கீகாரத்திற்காக',
+ resetDemo:'டெமோ தரவை மீட்டமை',amount:'தொகை',equipment:'கருவி',when:'நேரம்',vendor:'உரிமையாளர்',rate:'வாடகை',contact:'தொடர்பு',
+ foot:'கிளவுட் கம்ப்யூட்டிங் திட்டம். மாதிரி தரவு, உருவகப்படுத்தப்பட்ட கட்டணங்கள்; இந்த உலாவியில் மட்டும் சேமிக்கப்படும்.',
+ done:'முடிந்தது.',reset:'டெமோ தரவு மீட்டமைக்கப்பட்டது.',
+ ePhoto:'கருவியின் புகைப்படம்',photoHint:'விருப்பம். புகைப்படம் இல்லையெனில் கருவி வகையின் படம் காட்டப்படும்.',
+ storageFull:'உலாவி சேமிப்பகம் நிரம்பியது. புகைப்படம் சேமிக்கப்படவில்லை. சிறிய புகைப்படத்தைப் பயன்படுத்துங்கள்.',showAlt:'வாடகைக்குக் கிடைக்கும் வேளாண் கருவிகள்',changePhoto:'புகைப்படத்தை மாற்று',removePhoto:'புகைப்படத்தை நீக்கு'
+}};
+
+/* ---------- operator, delivery, verification data ---------- */
+var OPDEF={tractor:[150,25],harvester:[350,40],rotavator:[120,25],plough:[100,20],sprayer:[200,30],seeder:[100,20],transplanter:[200,30],pump:[60,15],thresher:[150,25]};
+Object.assign(T.en,{
+ tagOp:'Operator +{r}/h',tagDel:'Delivery {r}/km',verifiedOwner:'Verified owner',
+ withOp:'Need a driver? Add an operator (+{amt} per hour)',opLine:'Operator ({h} h × {r})',
+ deliverChk:'Deliver to my farm near {town} ({r} per km, about {km} km)',delLine:'Delivery (about {km} km)',
+ eOp:'Operator charge per hour (₹, optional)',eDel:'Delivery charge per km (₹, optional)',
+ eOptHint:'Leave empty if you do not offer an operator or delivery.',
+ edit:'Edit',editTitle:'Edit listing',saved:'Saved.',operatorYes:'With operator',delivYes:'Delivery {km} km',
+ report:'Report a problem',rTitle:'Report a problem',rReason:'What went wrong',r_late:'Equipment arrived late',r_cond:'Equipment was in poor condition',
+ r_price:'Charged more than shown',r_noshow:'Owner did not turn up',r_other:'Other',rText:'Describe what happened',
+ rSent:'Your report was sent to the admin.',errRText:'Describe the problem in a few words.',submit:'Send report',
+ cOpen:'Complaint open',cResolved:'Complaint resolved',tabComplaints:'Complaints',noComplaints:'No complaints.',
+ cOpenS:'Open',cResolvedS:'Resolved',adminNote:'Note to farmer',resolve:'Mark resolved',
+ proof:'ID or ownership proof',proofHint:'Upload a clear photo of your ID card, or the RC book or purchase bill of your equipment.',
+ proofSend:'Submit for verification',proofState_none:'Not submitted',proofState_submitted:'Submitted, waiting for admin',
+ proofState_rejected:'Rejected, upload a clearer photo',proofState_verified:'Verified',errProof:'Choose a photo first.',
+ proofSentToast:'Proof submitted.',rejectProof:'Reject proof',
+ vendorNote:'After logging in, upload your ID or ownership proof. You can list equipment once the admin approves it.',
+ wxLoading:'Checking the weather forecast…',wxFail:'Weather forecast is not available right now. It needs an internet connection.',
+ wxFar:'The forecast covers the next 16 days.',
+ rainWarn:'Rain is likely on this date in {town} ({p}% chance, about {mm} mm). Fieldwork may be difficult. Consider another day.',
+ rainSome:'Some chance of rain on this date in {town} ({p}%).',rainOk:'Low chance of rain on this date in {town} ({p}%). Good day for fieldwork.'
+});
+Object.assign(T.ta,{
+ tagOp:'ஓட்டுநர் +{r}/மணி',tagDel:'கொண்டு வருதல் {r}/கி.மீ.',verifiedOwner:'சரிபார்க்கப்பட்ட உரிமையாளர்',
+ withOp:'ஓட்டுநர் வேண்டுமா? சேர்க்கவும் (+{amt} ஒரு மணிக்கு)',opLine:'ஓட்டுநர் ({h} மணி × {r})',
+ deliverChk:'{town} அருகிலுள்ள என் வயலுக்குக் கொண்டு வரவும் (கி.மீ.க்கு {r}, சுமார் {km} கி.மீ.)',delLine:'கொண்டு வருதல் (சுமார் {km} கி.மீ.)',
+ eOp:'ஓட்டுநர் கட்டணம் மணிக்கு (₹, விருப்பம்)',eDel:'கொண்டு வரும் கட்டணம் கி.மீ.க்கு (₹, விருப்பம்)',
+ eOptHint:'ஓட்டுநர் அல்லது கொண்டு வரும் வசதி இல்லையெனில் காலியாக விடுங்கள்.',
+ edit:'திருத்து',editTitle:'பட்டியலைத் திருத்து',saved:'சேமிக்கப்பட்டது.',operatorYes:'ஓட்டுநருடன்',delivYes:'கொண்டு வருதல் {km} கி.மீ.',
+ report:'சிக்கலைப் புகாரளி',rTitle:'சிக்கலைப் புகாரளி',rReason:'என்ன தவறு நடந்தது',r_late:'கருவி தாமதமாக வந்தது',r_cond:'கருவி மோசமான நிலையில் இருந்தது',
+ r_price:'காட்டியதை விட அதிகம் வசூலித்தனர்',r_noshow:'உரிமையாளர் வரவில்லை',r_other:'மற்றவை',rText:'என்ன நடந்தது என்று விவரியுங்கள்',
+ rSent:'உங்கள் புகார் நிர்வாகிக்கு அனுப்பப்பட்டது.',errRText:'சிக்கலைச் சில வார்த்தைகளில் விவரியுங்கள்.',submit:'புகாரை அனுப்பு',
+ cOpen:'புகார் திறந்துள்ளது',cResolved:'புகார் தீர்க்கப்பட்டது',tabComplaints:'புகார்கள்',noComplaints:'புகார்கள் இல்லை.',
+ cOpenS:'திறந்தது',cResolvedS:'தீர்க்கப்பட்டது',adminNote:'விவசாயிக்கான குறிப்பு',resolve:'தீர்க்கப்பட்டது எனக் குறி',
+ proof:'அடையாளம் அல்லது உரிமைச் சான்று',proofHint:'உங்கள் அடையாள அட்டை, அல்லது கருவியின் RC புத்தகம் / வாங்கிய பில்லின் தெளிவான புகைப்படத்தைப் பதிவேற்றுங்கள்.',
+ proofSend:'சரிபார்ப்புக்கு அனுப்பு',proofState_none:'அனுப்பவில்லை',proofState_submitted:'அனுப்பப்பட்டது, நிர்வாகிக்காகக் காத்திருக்கிறது',
+ proofState_rejected:'நிராகரிக்கப்பட்டது, தெளிவான புகைப்படம் பதிவேற்றுங்கள்',proofState_verified:'சரிபார்க்கப்பட்டது',errProof:'முதலில் புகைப்படத்தைத் தேர்ந்தெடுக்கவும்.',
+ proofSentToast:'சான்று அனுப்பப்பட்டது.',rejectProof:'சான்றை நிராகரி',
+ vendorNote:'உள்நுழைந்த பின் அடையாளம் அல்லது உரிமைச் சான்றைப் பதிவேற்றுங்கள். நிர்வாகி அங்கீகரித்த பின்தான் கருவிகளைப் பட்டியலிடலாம்.',
+ wxLoading:'வானிலை முன்னறிவிப்பு பார்க்கப்படுகிறது…',wxFail:'வானிலை முன்னறிவிப்பு இப்போது கிடைக்கவில்லை. இணைய இணைப்பு தேவை.',
+ wxFar:'முன்னறிவிப்பு அடுத்த 16 நாட்களுக்கு மட்டும்.',
+ rainWarn:'{town} பகுதியில் இந்தத் தேதியில் மழை வர வாய்ப்பு உள்ளது ({p}%, சுமார் {mm} மி.மீ.). வயல் வேலை கடினமாகலாம். வேறு நாளை யோசியுங்கள்.',
+ rainSome:'{town} பகுதியில் இந்தத் தேதியில் மழைக்குச் சிறிய வாய்ப்பு ({p}%).',rainOk:'{town} பகுதியில் இந்தத் தேதியில் மழை வாய்ப்பு குறைவு ({p}%). வயல் வேலைக்கு ஏற்ற நாள்.'
+});
+
+/* ---------- model year pricing ---------- */
+var BASE={tractor:750,harvester:2800,rotavator:800,plough:450,sprayer:1100,seeder:550,transplanter:1500,pump:230,thresher:900};
+function priceFor(cat,year){var cy=new Date().getFullYear(),age=Math.max(0,cy-year),f=Math.max(0.45,1-0.05*age),base=BASE[cat]||500;return {base:base,age:age,pct:Math.round(f*100),rate:Math.max(50,Math.round(base*f/10)*10),cond:age<=2?'new':age<=6?'good':age<=12?'used':'old'};}
+Object.assign(T.en,{
+ eqName:'Equipment brand name',eBrandPh:'For example: Mahindra',eModel:'Model',eModelPh:'For example: 575 DI',eYear:'Year of manufacture',
+ autoRate:'Hourly rate (set by the site)',
+ rateWhy:'A new {type} rents for about {base} per hour. A {year} model is {age} years old, so its rate is {pct}% of that.',
+ rateWhy0:'A new {type} rents for about {base} per hour. A {year} model is new, so it gets the full rate.',
+ cond_new:'New',cond_good:'Good',cond_used:'Used',cond_old:'Old',modelYear:'{y} model',
+ errYear:'Enter a year between 2000 and {y}.',errEq:'Enter the brand, model, year and area.'
+});
+Object.assign(T.ta,{
+ eqName:'கருவியின் பிராண்ட் பெயர்',eBrandPh:'எ.கா. Mahindra',eModel:'மாடல்',eModelPh:'எ.கா. 575 DI',eYear:'தயாரிப்பு ஆண்டு',
+ autoRate:'மணிநேர வாடகை (தளம் நிர்ணயிக்கும்)',
+ rateWhy:'புதிய {type} மணிக்குச் சுமார் {base} வாடகைக்குப் போகும். {year} மாடல் {age} ஆண்டுகள் பழையது, எனவே வாடகை அதன் {pct}%.',
+ rateWhy0:'புதிய {type} மணிக்குச் சுமார் {base} வாடகைக்குப் போகும். {year} மாடல் புதியது, எனவே முழு வாடகை கிடைக்கும்.',
+ cond_new:'புதியது',cond_good:'நல்லது',cond_used:'பயன்படுத்தியது',cond_old:'பழையது',modelYear:'{y} மாடல்',
+ errYear:'2000 முதல் {y} வரையிலான ஆண்டை உள்ளிடுங்கள்.',errEq:'பிராண்ட், மாடல், ஆண்டு, பகுதி ஆகியவற்றை உள்ளிடுங்கள்.'
+});
+
+/* ---------- helpers ---------- */
+var pad=function(n){return String(n).padStart(2,'0');};
+var ymd=function(off){var d=new Date();d.setDate(d.getDate()+(off||0));return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());};
+var toMin=function(s){var p=s.split(':');return (+p[0])*60+(+p[1]);};
+var hm=function(m){return pad(Math.floor(m/60))+':'+pad(m%60);};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
+var money=function(n){return '₹'+Math.round(n).toLocaleString('en-IN');};
+var townById=function(id){return TOWNS.filter(function(x){return x.id===id;})[0]||TOWNS[0];};
+function t(k,v){var s=(T[S.lang]&&T[S.lang][k])||T.en[k]||k;if(v)s=s.replace(/\{(\w+)\}/g,function(_,x){return v[x]!=null?v[x]:'';});return s;}
+var loc=function(){return S.lang==='ta'?'ta-IN':'en-IN';};
+var tn=function(x){return S.lang==='ta'?x.ta:x.en;};
+var nm=function(o){return (S.lang==='ta'&&o.nameTa)?o.nameTa:o.name;};
+var fd=function(s){return new Date(s+'T00:00:00').toLocaleDateString(loc(),{day:'numeric',month:'short'});};
+function dist(a,b,c,d){var R=6371,r=Math.PI/180,dl=(c-a)*r,dg=(d-b)*r;var h=Math.sin(dl/2)*Math.sin(dl/2)+Math.cos(a*r)*Math.cos(c*r)*Math.sin(dg/2)*Math.sin(dg/2);return 2*R*Math.asin(Math.sqrt(h));}
+var isActive=function(b){return b.status==='pending'||b.status==='confirmed';};
+var priceOf=function(rate,h){var sub=rate*h,fee=Math.round(sub*0.03);return {sub:sub,fee:fee,total:sub+fee};};
+
+/* ---------- state (kept in this browser; passwords are plain text because this is a demo, a live site hashes them on the server) ---------- */
+/* ---------- cloud (Supabase): login, database, private storage ---------- */
+var LANGK='uzhavu-lang';
+Object.assign(T.en,{
+ badIdent:'Enter a 10-digit mobile number or a valid e-mail address.',pwShort:'The password needs 8 or more characters.',
+ fillAll:'Fill all fields. The password needs 8 or more characters.',
+ cloudErr:'Could not reach the server, or the action was refused. Please try again.',loadingApp:'Loading…',wait:'Please wait…',
+ setupMissing:'This site is not connected to its database yet. Open config.js and paste your Supabase URL and key (see README).',
+ libErr:'Could not load the cloud library. Check your internet connection and reload.',
+ confirmOn:'Account created, but e-mail confirmation is switched on in Supabase. Turn it off (see README) and log in.',
+ errUnavailable:'This equipment is not available now.',errPast:'Pick a date from today onwards.'
+});
+Object.assign(T.ta,{
+ badIdent:'10 இலக்க மொபைல் எண் அல்லது சரியான மின்னஞ்சலை உள்ளிடவும்.',pwShort:'கடவுச்சொல்லில் 8 அல்லது அதிக எழுத்துகள் வேண்டும்.',
+ fillAll:'அனைத்து புலங்களையும் நிரப்புங்கள். கடவுச்சொல்லில் 8 அல்லது அதிக எழுத்துகள் வேண்டும்.',
+ cloudErr:'சேவையகத்தை அடைய முடியவில்லை அல்லது செயல் மறுக்கப்பட்டது. மீண்டும் முயலவும்.',loadingApp:'ஏற்றுகிறது…',wait:'காத்திருக்கவும்…',
+ setupMissing:'இந்த தளம் இன்னும் தரவுத்தளத்துடன் இணைக்கப்படவில்லை. config.js ஐத் திறந்து Supabase URL மற்றும் key ஐ ஒட்டவும்.',
+ libErr:'கிளவுட் நூலகத்தை ஏற்ற முடியவில்லை. இணைய இணைப்பைச் சரிபார்த்து மீண்டும் ஏற்றவும்.',
+ confirmOn:'கணக்கு உருவாக்கப்பட்டது, ஆனால் Supabase இல் மின்னஞ்சல் உறுதிப்படுத்தல் இயக்கப்பட்டுள்ளது. அதை நிறுத்தி உள்நுழையவும்.',
+ errUnavailable:'இந்தக் கருவி இப்போது கிடைக்காது.',errPast:'இன்று அல்லது அதன் பின் உள்ள தேதியைத் தேர்ந்தெடுக்கவும்.'
+});
+var CFG=window.UZHAVU_CONFIG||{};
+var sb=null;
+var CLOUD={snap:null,q:Promise.resolve(),ver:0};
+var S={lang:'en',session:null,users:[],eq:[],bk:[],slots:[],complaints:[],ready:false,cfgErr:''};
+try{S.lang=localStorage.getItem(LANGK)==='ta'?'ta':'en';}catch(e){}
+function clearData(){S.session=null;S.users=[];S.eq=[];S.bk=[];S.slots=[];S.complaints=[];CLOUD.snap=null;}
+function toEmail(id){id=String(id||'').trim().toLowerCase();if(/^\d{10}$/.test(id))return id+'@phone.uzhavu.app';if(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(id))return id;return null;}
+function dataBlob(d){var p=d.split(','),m=/data:([^;]+)/.exec(p[0]),bin=atob(p[1]),n=bin.length,a=new Uint8Array(n);for(var i=0;i<n;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type:m?m[1]:'image/jpeg'});}
+/* app object <-> database row */
+function fromP(p){return {id:p.id,role:p.role,name:p.name,nameTa:'',ident:p.ident||'',town:p.town,status:p.status,proofState:p.proof_state,proof:null,proofPath:p.proof_path||null};}
+function fromE(r){return {id:r.id,vendor:r.vendor,name:r.name,nameTa:'',brand:r.brand,model:r.model,year:r.year,cat:r.cat,town:r.town,area:r.area,lat:r.lat,lng:r.lng,rate:r.rate,opRate:r.op_rate,delKm:r.del_km,photo:r.photo,on:r.active,rs:0,rc:0};}
+function fromB(r){return {id:r.id,eq:r.eq,farmer:r.farmer,vendor:r.vendor,date:r.date,start:r.start,hours:r.hours,rate:r.rate,rental:r.rental,opAmt:r.op_amt,withOp:r.with_op,del:r.del,km:r.km,sub:r.sub,fee:r.fee,total:r.total,status:r.status,rating:r.rating,method:r.method,ref:r.ref};}
+function fromC(r){return {id:r.id,booking:r.booking,farmer:r.farmer,vendor:r.vendor,reason:r.reason,text:r.body,status:r.status,note:r.note,date:r.date};}
+function rowU(u){return {status:u.status,proof_state:u.proofState,proof_path:u.proofPath||null};}
+function rowE(e){return {id:e.id,vendor:e.vendor,name:e.name,brand:e.brand,model:e.model,year:e.year,cat:e.cat,town:e.town,area:e.area,lat:e.lat,lng:e.lng,op_rate:e.opRate||0,del_km:e.delKm||0,photo:e.photo||null,active:!!e.on};}
+function rowB(b){return {id:b.id,eq:b.eq,farmer:b.farmer,vendor:b.vendor,date:b.date,start:b.start,hours:b.hours,with_op:!!b.withOp,del:b.del||0,km:b.km||0,method:b.method||'upi',ref:b.ref||null};}
+function rowC(c){return {id:c.id,booking:c.booking,farmer:c.farmer,vendor:c.vendor,reason:c.reason,body:c.text};}
+function snapshotOf(){
+ var o={u:{},e:{},b:{},c:{}};
+ S.users.forEach(function(u){o.u[u.id]=JSON.stringify(rowU(u));});
+ S.eq.forEach(function(e){o.e[e.id]=JSON.stringify(rowE(e));});
+ S.bk.forEach(function(b){o.b[b.id]=JSON.stringify({s:b.status,r:b.rating});});
+ S.complaints.forEach(function(c){o.c[c.id]=JSON.stringify({s:c.status,n:c.note});});
+ return o;
+}
+async function fetchAll(){
+ var q=function(p){return p.then(function(r){if(r.error)throw r.error;return r.data||[];});};
+ var r=await Promise.all([q(sb.from('public_profiles').select('*')),q(sb.from('profiles').select('*')),
+  q(sb.from('equipment').select('*').order('created_at',{ascending:true})),q(sb.from('equipment_ratings').select('*')),
+  q(sb.from('bookings').select('*').order('created_at',{ascending:true})),q(sb.from('booked_slots').select('*')),
+  q(sb.from('complaints').select('*').order('created_at',{ascending:true}))]);
+ return {pp:r[0],pr:r[1],eq:r[2],rt:r[3],bk:r[4],sl:r[5],cp:r[6]};
+}
+async function applyData(d){
+ var map={};
+ d.pp.forEach(function(p){map[p.id]=fromP(p);});
+ d.pr.forEach(function(p){map[p.id]=fromP(p);});
+ var users=Object.keys(map).map(function(k){return map[k];});
+ var rt={};d.rt.forEach(function(x){rt[x.eq]=x;});
+ var eq=d.eq.map(fromE);eq.forEach(function(e){if(rt[e.id]){e.rs=rt[e.id].rs;e.rc=rt[e.id].rc;}});
+ var need=users.filter(function(u){return u.proofPath&&(u.proofState==='submitted'||u.proofState==='verified');});
+ if(need.length){
+  var sr=await sb.storage.from('proofs').createSignedUrls(need.map(function(u){return u.proofPath;}),3600);
+  (sr.data||[]).forEach(function(x){if(!x||!x.signedUrl)return;need.forEach(function(u){if(u.proofPath===x.path)u.proof=x.signedUrl;});});
+ }
+ S.users=users;S.eq=eq;S.bk=d.bk.map(fromB);S.slots=d.sl;S.complaints=d.cp.map(fromC);
+ CLOUD.snap=snapshotOf();
+}
+async function loadAll(){await applyData(await fetchAll());}
+async function reload(silent){
+ if(!sb||!S.session)return;
+ await CLOUD.q;var v=CLOUD.ver;
+ try{var d=await fetchAll();if(v!==CLOUD.ver||!S.session)return;await applyData(d);}
+ catch(e){if(!silent)toast(t('cloudErr'));return;}
+ var a=document.activeElement;
+ if(!ui.modal&&!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)))render();
+}
+function refreshSlots(){reload(true).then(function(){if(ui.modal&&ui.modal.type==='book'&&ui.modal.step===1)renderModal();});}
+function allSlots(){var ids={};S.bk.forEach(function(b){ids[b.id]=1;});return S.bk.concat(S.slots.filter(function(s){return !ids[s.id];}));}
+function sync(){CLOUD.ver++;CLOUD.q=CLOUD.q.then(doSync,doSync);return CLOUD.q;}
+function save(){sync();return true;}
+async function doSync(){
+ if(!sb||!S.session||!CLOUD.snap)return {ok:true};
+ var changed=false,k,i,r;
+ try{
+  for(i=0;i<S.users.length;i++){var u=S.users[i];
+   if(u.id===S.session&&u.proof&&u.proof.indexOf('data:')===0){
+    r=await sb.storage.from('proofs').upload(u.id+'/proof.jpg',dataBlob(u.proof),{upsert:true,contentType:dataBlob(u.proof).type});
+    if(r.error)throw r.error;u.proofPath=u.id+'/proof.jpg';}}
+  for(i=0;i<S.eq.length;i++){var e=S.eq[i];
+   if(e.vendor===S.session&&e.photo&&e.photo.indexOf('data:')===0){
+    var pth=e.vendor+'/'+e.id+'.jpg';
+    r=await sb.storage.from('photos').upload(pth,dataBlob(e.photo),{upsert:true,contentType:dataBlob(e.photo).type});
+    if(r.error)throw r.error;
+    e.photo=sb.storage.from('photos').getPublicUrl(pth).data.publicUrl+'?v='+Date.now();changed=true;}}
+  var cur=snapshotOf(),old=CLOUD.snap;
+  for(k in cur.u){if(old.u[k]&&old.u[k]!==cur.u[k]){var uu=S.users.filter(function(x){return x.id===k;})[0];r=await sb.from('profiles').update(rowU(uu)).eq('id',k);if(r.error)throw r.error;}}
+  for(k in old.e){if(!cur.e[k]){r=await sb.from('equipment').delete().eq('id',k);if(r.error)throw r.error;}}
+  for(i=0;i<S.eq.length;i++){var q=S.eq[i];
+   if(!old.e[q.id]){r=await sb.from('equipment').insert(rowE(q)).select('rate').single();if(r.error)throw r.error;if(q.rate!==r.data.rate){q.rate=r.data.rate;changed=true;}}
+   else if(old.e[q.id]!==cur.e[q.id]){var rw=rowE(q);delete rw.id;delete rw.vendor;r=await sb.from('equipment').update(rw).eq('id',q.id).select('rate').single();if(r.error)throw r.error;if(q.rate!==r.data.rate){q.rate=r.data.rate;changed=true;}}}
+  for(i=0;i<S.bk.length;i++){var b=S.bk[i];
+   if(!old.b[b.id]){r=await sb.from('bookings').insert(rowB(b)).select('*').single();if(r.error)throw r.error;S.bk[i]=fromB(r.data);changed=true;}
+   else if(old.b[b.id]!==cur.b[b.id]){r=await sb.from('bookings').update({status:b.status,rating:b.rating}).eq('id',b.id);if(r.error)throw r.error;}}
+  for(i=0;i<S.complaints.length;i++){var c=S.complaints[i];
+   if(!old.c[c.id]){r=await sb.from('complaints').insert(rowC(c)).select('*').single();if(r.error)throw r.error;S.complaints[i]=fromC(r.data);changed=true;}
+   else if(old.c[c.id]!==cur.c[c.id]){r=await sb.from('complaints').update({status:c.status,note:c.note}).eq('id',c.id);if(r.error)throw r.error;}}
+  CLOUD.snap=snapshotOf();
+  if(changed)render();
+  return {ok:true};
+ }catch(err){
+  var msg=String((err&&err.message)||'');
+  var clash=/errClash/.test(msg);
+  try{await loadAll();}catch(x){}
+  render();
+  toast(clash?t('errClash'):/errUnavailable/.test(msg)?t('errUnavailable'):/errPast/.test(msg)?t('errPast'):t('cloudErr'));
+  return {ok:false,clash:clash};
+ }
+}
+async function doAuth(f){
+ if(ui.busy)return;
+ var ident=String(f.get('ident')||'').trim().toLowerCase(),pass=String(f.get('pass')||''),reg=ui.mode==='register'&&ui.role!=='admin';
+ var email=toEmail(ident),name=String(f.get('name')||'').trim();
+ ui.pre={ident:ident,pass:''};
+ if(!email){ui.err=t('badIdent');return render();}
+ if(!pass||(reg&&!name)){ui.err=t('fillAll');return render();}
+ if(reg&&pass.length<8){ui.err=t('pwShort');return render();}
+ if(!sb){ui.err=t(S.cfgErr||'setupMissing');return render();}
+ ui.busy=true;ui.err='';render();
+ try{
+  var r;
+  if(reg){
+   r=await sb.auth.signUp({email:email,password:pass,options:{data:{role:ui.role,name:name,ident:ident,town:String(f.get('town')||'tnj')}}});
+   if(r.error){ui.err=/regist|exist/i.test(r.error.message||'')?t('exists'):t('cloudErr');throw 0;}
+   if(!r.data||!r.data.session){ui.err=t('confirmOn');throw 0;}
+  }else{
+   r=await sb.auth.signInWithPassword({email:email,password:pass});
+   if(r.error||!r.data||!r.data.session){ui.err=t('loginErr');throw 0;}
+  }
+  S.session=r.data.user.id;
+  await loadAll();
+  var u=me();
+  if(!u||u.role!==ui.role){await sb.auth.signOut();clearData();ui.err=t('loginErr');throw 0;}
+  if(u.status==='blocked'){await sb.auth.signOut();clearData();ui.err=t('blocked');throw 0;}
+  ui.err='';ui.pre=null;ui.tab=defaultTab(u.role);ui.f=null;
+ }catch(x){if(x!==0){clearData();ui.err=t('cloudErr');}}
+ ui.busy=false;render();
+}
+async function boot(){
+ if(!window.supabase){S.cfgErr='libErr';render();return;}
+ if(!CFG.url||!CFG.key||/PASTE/i.test(CFG.url+CFG.key)){S.cfgErr='setupMissing';render();return;}
+ sb=window.supabase.createClient(CFG.url,CFG.key);
+ try{
+  var r=await sb.auth.getSession();
+  if(r.data&&r.data.session){
+   S.session=r.data.session.user.id;await loadAll();
+   var u=me();
+   if(!u||u.status==='blocked'){await sb.auth.signOut();clearData();}else ui.tab=defaultTab(u.role);
+  }
+ }catch(e){clearData();}
+ S.ready=true;render();
+ document.addEventListener('visibilitychange',function(){if(!document.hidden)reload(true);});
+}
+var ui={role:'farmer',mode:'login',err:'',pre:null,tab:'find',f:null,modal:null};
+var $=function(id){return document.getElementById(id);};
+var me=function(){return S.users.filter(function(u){return u.id===S.session;})[0]||null;};
+var userById=function(id){return S.users.filter(function(u){return u.id===id;})[0]||{name:'—'};};
+var eqById=function(id){return S.eq.filter(function(e){return e.id===id;})[0];};
+var rating=function(e){return e.rc?e.rs/e.rc:0;};
+var vendorOk=function(e){var v=userById(e.vendor);return v.status==='active';};
+function defaultTab(r){return r==='farmer'?'find':r==='vendor'?'requests':'overview';}
+function toast(msg){var el=$('toast');el.textContent=msg;el.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(function(){el.hidden=true;},2600);}
+
+/* ---------- equipment pictures: drawn as SVG so they follow the light and dark themes ---------- */
+function wheel(cx,cy,r){var k=r*.55;return '<g class="spin"><circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="var(--tire)"/><circle cx="'+cx+'" cy="'+cy+'" r="'+k+'" fill="var(--hub)"/><path d="M'+(cx-k)+' '+cy+'H'+(cx+k)+'M'+cx+' '+(cy-k)+'V'+(cy+k)+'" stroke="var(--tire)" stroke-width="'+Math.max(2,r*.12)+'"/><circle cx="'+cx+'" cy="'+cy+'" r="'+(r*.16)+'" fill="var(--tire)"/></g>';}
+function sceneBase(){var f='';for(var x=-40;x<=360;x+=40)f+='M'+x+' 178h26M'+(x+14)+' 190h26';
+ return '<rect width="320" height="200" fill="var(--sky)"/><circle cx="268" cy="36" r="15" fill="var(--accent)"/><path d="M0 146Q70 120 150 138T320 132V200H0Z" fill="var(--brand)" opacity=".3"/><rect y="164" width="320" height="36" fill="var(--soil)"/><path class="furrow" d="'+f+'" stroke="var(--tire)" stroke-opacity=".28" stroke-width="3" stroke-linecap="round" fill="none"/>';}
+var SHADOW='<ellipse cx="170" cy="168" rx="120" ry="5" fill="#000" opacity=".18"/>';
+var WATER='#7FC4E8';
+var SCENES={
+ tractor:function(){return '<rect x="120" y="118" width="130" height="14" rx="4" fill="var(--tire)"/><path d="M160 100h80a8 8 0 0 1 8 8v16H160z" fill="var(--brand)"/><rect x="236" y="106" width="14" height="18" rx="2" fill="var(--accent)"/><rect x="226" y="64" width="5" height="38" rx="2" fill="var(--tire)"/><path d="M96 124V70a6 6 0 0 1 6-6h52a6 6 0 0 1 6 6v54z" fill="var(--brand)"/><rect x="106" y="74" width="42" height="30" rx="3" fill="var(--glass)"/><rect x="90" y="57" width="80" height="9" rx="3" fill="var(--accent)"/>'+wheel(112,132,34)+wheel(232,146,20);},
+ harvester:function(){return '<rect x="10" y="150" width="68" height="6" rx="2" fill="var(--tire)"/><rect x="14" y="128" width="62" height="24" rx="3" fill="var(--accent)"/><g class="spin"><circle cx="40" cy="116" r="16" fill="none" stroke="var(--tire)" stroke-width="3"/><path d="M24 116h32M40 100v32" stroke="var(--tire)" stroke-width="3"/></g><path d="M70 130L96 102v46H70z" fill="var(--brand)"/><rect x="92" y="92" width="150" height="58" rx="6" fill="var(--brand)"/><path d="M92 92V60a6 6 0 0 1 6-6h38a6 6 0 0 1 6 6v32z" fill="var(--brand)"/><rect x="100" y="62" width="30" height="24" rx="3" fill="var(--glass)"/><path d="M146 92V72h92v20z" fill="var(--accent)"/><path d="M238 78l44-18" stroke="var(--tire)" stroke-width="7" stroke-linecap="round"/>'+wheel(118,142,24)+wheel(222,150,16);},
+ rotavator:function(){return '<path d="M30 112l76-16v18l-76 8z" fill="var(--tire)"/><rect x="104" y="92" width="116" height="30" rx="5" fill="var(--brand)"/><rect x="150" y="78" width="26" height="16" rx="3" fill="var(--accent)"/><path d="M98 126h128v10a8 8 0 0 1-8 8H106a8 8 0 0 1-8-8z" fill="var(--accent)"/><rect x="104" y="140" width="116" height="10" rx="5" fill="var(--tire)"/><path d="M110 150l4 14 5-3zM122 150l4 14 5-3zM134 150l4 14 5-3zM146 150l4 14 5-3zM158 150l4 14 5-3zM170 150l4 14 5-3zM182 150l4 14 5-3zM194 150l4 14 5-3zM206 150l4 14 5-3z" fill="var(--hub)"/><path d="M60 166q12-12 24 0t24 0t24 0" fill="var(--soil)" stroke="var(--tire)" stroke-opacity=".3"/>';},
+ plough:function(){return '<path d="M140 106L88 68H70" fill="none" stroke="var(--tire)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="116" y="124" width="52" height="8" fill="var(--tire)"/><rect x="132" y="96" width="70" height="38" rx="6" fill="var(--brand)"/><rect x="150" y="84" width="34" height="14" rx="3" fill="var(--accent)"/><rect x="196" y="104" width="22" height="22" rx="3" fill="var(--accent)"/><g class="spin"><circle cx="118" cy="148" r="8" fill="var(--hub)"/><path d="M118 130v36M100 148h36M105 135l26 26M131 135l-26 26" stroke="var(--tire)" stroke-width="4" stroke-linecap="round"/></g>'+wheel(180,146,20);},
+ sprayer:function(){var c='';for(var x=22;x<=300;x+=24)c+='M'+x+' 166v-14M'+(x-6)+' 166l6-10M'+(x+6)+' 166l-6-10';
+  return '<path d="'+c+'" stroke="var(--brand)" stroke-width="3" stroke-linecap="round" fill="none"/><g transform="translate(0 -14)"><path d="M160 82L96 64M160 82l64-18M160 82l-56 18M160 82l56 18" stroke="var(--tire)" stroke-width="5" stroke-linecap="round"/><ellipse class="rotor" cx="96" cy="60" rx="26" ry="4" fill="var(--hub)"/><ellipse class="rotor" cx="224" cy="60" rx="26" ry="4" fill="var(--hub)"/><ellipse class="rotor" cx="104" cy="96" rx="26" ry="4" fill="var(--hub)"/><ellipse class="rotor" cx="216" cy="96" rx="26" ry="4" fill="var(--hub)"/><rect x="138" y="72" width="44" height="20" rx="8" fill="var(--brand)"/><rect x="144" y="94" width="32" height="30" rx="6" fill="var(--accent)"/><path d="M120 128h80" stroke="var(--tire)" stroke-width="4" stroke-linecap="round"/><path d="M126 132l-14 30M146 132l-6 30M166 132v30M186 132l6 30M206 132l14 30" stroke="'+WATER+'" stroke-width="3" stroke-dasharray="3 5" stroke-linecap="round"/></g>';},
+ seeder:function(){return '<path d="M24 120l76-16v12l-76 12z" fill="var(--tire)"/><rect x="92" y="76" width="144" height="8" rx="3" fill="var(--brand)"/><path d="M96 86h136l-12 32H108z" fill="var(--accent)"/><rect x="100" y="116" width="128" height="8" fill="var(--tire)"/><path d="M122 124v26M150 124v26M178 124v26M206 124v26" stroke="var(--tire)" stroke-width="4"/><g fill="var(--hub)" stroke="var(--tire)" stroke-width="3"><circle cx="122" cy="156" r="9"/><circle cx="150" cy="156" r="9"/><circle cx="178" cy="156" r="9"/><circle cx="206" cy="156" r="9"/></g>'+wheel(250,142,24);},
+ transplanter:function(){return '<path d="M130 112L82 66H52l52 58z" fill="var(--accent)"/><path d="M58 64V52M66 64V50M74 64V52M82 64V50" stroke="var(--brand)" stroke-width="3" stroke-linecap="round"/><path d="M104 124v28" stroke="var(--tire)" stroke-width="4"/><rect x="92" y="152" width="160" height="12" rx="6" fill="var(--tire)"/><path d="M130 142V106a8 8 0 0 1 8-8h70a8 8 0 0 1 8 8v36z" fill="var(--brand)"/><rect x="146" y="82" width="32" height="10" rx="4" fill="var(--tire)"/><rect x="158" y="92" width="8" height="8" fill="var(--tire)"/><path d="M214 98l14-32h16" stroke="var(--tire)" stroke-width="5" fill="none" stroke-linecap="round"/>'+wheel(226,146,20);},
+ pump:function(){return '<rect x="84" y="146" width="150" height="10" rx="3" fill="var(--tire)"/><rect x="96" y="102" width="82" height="44" rx="6" fill="var(--brand)"/><rect x="110" y="84" width="52" height="20" rx="8" fill="var(--accent)"/><path d="M104 112h66M104 122h66M104 132h66" stroke="var(--tire)" stroke-opacity=".5" stroke-width="3"/><rect x="176" y="118" width="14" height="12" fill="var(--hub)"/><circle cx="206" cy="124" r="26" fill="var(--tire)"/><circle cx="206" cy="124" r="14" fill="var(--hub)"/><circle cx="206" cy="124" r="5" fill="var(--tire)"/><path d="M222 108l44-28h28" stroke="var(--tire)" stroke-width="10" fill="none" stroke-linejoin="round"/><path d="M296 86q16 6 14 70" stroke="'+WATER+'" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="2 9"/><ellipse cx="304" cy="166" rx="16" ry="4" fill="'+WATER+'" opacity=".7"/>';},
+ thresher:function(){return '<path d="M84 122l-28 20v8h28z" fill="var(--accent)"/><path d="M234 100l50-20v16l-50 24z" fill="var(--tire)"/><rect x="84" y="92" width="150" height="48" rx="6" fill="var(--brand)"/><path d="M104 92l12-34h60l12 34z" fill="var(--accent)"/><path d="M156 106h66M156 116h66M156 126h66" stroke="var(--brand-fg)" stroke-opacity=".5" stroke-width="3"/><g class="spin"><circle cx="130" cy="116" r="12" fill="var(--hub)"/><path d="M118 116h24M130 104v24" stroke="var(--tire)" stroke-width="3"/></g>'+wheel(116,148,18)+wheel(206,148,18);}
+};
+function pic(cat){var f=SCENES[cat]||SCENES.tractor;return '<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="'+esc(CATS[cat]?tn(CATS[cat]):'')+'">'+sceneBase()+'<g class="mach">'+SHADOW+f()+'</g></svg>';}
+function picHTML(e){return e&&e.photo?'<img src="'+e.photo+'" alt="'+esc(nm(e))+'">':pic(e&&e.cat);}
+function showcaseHTML(){return '<div class="showcase" role="img" aria-label="'+t('showAlt')+'">'+Object.keys(CATS).map(function(k,i){return '<figure class="slide" style="--d:'+(i*3)+'s">'+pic(k)+'<figcaption>'+esc(tn(CATS[k]))+'</figcaption></figure>';}).join('')+'</div>';}
+function resizePhoto(file,cb){
+ if(!file||!/^image\//.test(file.type))return cb(null);
+ var fr=new FileReader();
+ fr.onload=function(){var im=new Image();
+  im.onload=function(){var s=Math.min(1,720/Math.max(im.width,im.height)),c=document.createElement('canvas');
+   c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+   cb(c.toDataURL('image/jpeg',0.75));};
+  im.onerror=function(){cb(null);};im.src=fr.result;};
+ fr.readAsDataURL(file);
+}
+function updatePrev(){var el=$('ePrev');if(!el)return;el.innerHTML=ui.photo?'<img src="'+ui.photo+'" alt="">':pic(($('eCat')||{}).value||'tractor');}
+function readPhoto(file){
+ if(!file||!/^image\//.test(file.type)){ui.photo=null;updatePrev();return;}
+ var fr=new FileReader();
+ fr.onload=function(){var im=new Image();
+  im.onload=function(){var s=Math.min(1,720/Math.max(im.width,im.height)),c=document.createElement('canvas');
+   c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+   ui.photo=c.toDataURL('image/jpeg',0.75);updatePrev();};
+  im.onerror=function(){ui.photo=null;updatePrev();};im.src=fr.result;};
+ fr.readAsDataURL(file);
+}
+
+/* ---------- views ---------- */
+function logoSVG(){return '<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--brand)"/><circle cx="22" cy="10" r="4.5" fill="var(--accent)"/><path d="M4 20c6-4 10-4 24 0M4 25c6-4 10-4 24 0M4 15c4-2.5 7-3 12-2.4" fill="none" stroke="var(--brand-fg)" stroke-width="2" stroke-linecap="round"/></svg>';}
+function headerHTML(){
+ var u=me();
+ return '<header class="top"><div class="wrap topin"><div class="logo">'+logoSVG()+'<span>'+t('appName')+'</span></div><div class="sp"></div>'
+ +(u?'<div class="who">'+t('hello',{name:'<b>'+esc(nm(u))+'</b>'})+' · '+t('role'+u.role.charAt(0).toUpperCase()+u.role.slice(1))+'</div>':'')
+ +'<div class="seg" role="group" aria-label="Language"><button data-act="lang" data-v="en" aria-pressed="'+(S.lang==='en')+'">English</button><button data-act="lang" data-v="ta" aria-pressed="'+(S.lang==='ta')+'">தமிழ்</button></div>'
+ +(u?'<button class="btn sm" data-act="logout">'+t('logout')+'</button>':'')
+ +'</div></header>';
+}
+function townOpts(sel){return TOWNS.map(function(x){return '<option value="'+x.id+'"'+(x.id===sel?' selected':'')+'>'+esc(tn(x))+'</option>';}).join('');}
+function authHTML(){
+ var roles=['farmer','vendor','admin'],reg=ui.mode==='register'&&ui.role!=='admin',pre=ui.pre||{};
+ return '<main class="hero"><div class="wrap herogrid"><section class="herotxt"><h1>'+t('tagline')+'</h1>'+showcaseHTML()+'</section>'
+ +'<section class="card auth"><div class="seg" role="group" aria-label="Role" style="justify-self:start">'
+ +roles.map(function(r){return '<button data-act="role" data-v="'+r+'" aria-pressed="'+(ui.role===r)+'">'+t('role'+r.charAt(0).toUpperCase()+r.slice(1))+'</button>';}).join('')+'</div>'
+ +'<h2>'+(reg?t('register'):t('login'))+'</h2>'
+ +'<form id="authForm" class="authform" autocomplete="off">'
+ +(reg?'<div class="field"><label for="fName">'+t('name')+'</label><input id="fName" name="name" required></div><div class="field"><label for="fTownR">'+t('town')+'</label><select id="fTownR" name="town">'+townOpts('tnj')+'</select></div>':'')
+ +'<div class="field"><label for="fIdent">'+t('idLabel')+'</label><input id="fIdent" name="ident" required value="'+esc(pre.ident||'')+'"></div>'
+ +'<div class="field"><label for="fPass">'+t('password')+'</label><input id="fPass" name="pass" type="password" required value="'+esc(pre.pass||'')+'"></div>'
+ +(ui.err?'<div class="err" role="alert">'+esc(ui.err)+'</div>':'')
+ +(reg&&ui.role==='vendor'?'<p class="note">'+t('vendorNote')+'</p>':'')
+ +'<button class="btn primary" type="submit"'+(ui.busy?' disabled':'')+'>'+(ui.busy?t('wait'):(reg?t('register'):t('login')))+'</button></form>'
+ +(ui.role!=='admin'?'<button class="btn sm" data-act="mode" style="justify-self:start">'+(reg?t('haveAcc'):t('noAcc'))+'</button>':'')
+ +'</section></div></main>';
+}
+function tabsHTML(list){return '<nav class="tabs"><div class="wrap">'+list.map(function(x){return '<button data-act="tab" data-v="'+x[0]+'"'+(ui.tab===x[0]?' aria-current="page"':'')+'>'+x[1]+'</button>';}).join('')+'</div></nav>';}
+function pill(s){var c={pending:'warn',confirmed:'info',completed:'good',rejected:'bad',cancelled:'bad'}[s];return '<span class="pill '+c+'">'+t('st_'+s)+'</span>';}
+function stars(n,act,id){var h='<span class="stars">';for(var i=1;i<=5;i++){h+=act?'<button data-act="rate" data-id="'+id+'" data-n="'+i+'" class="'+(i<=n?'on':'')+'" aria-label="'+i+'">★</button>':'<span class="'+(i<=n?'on':'')+'">★</span>';}return h+'</span>';}
+function when(b){return fd(b.date)+' · '+hm(toMin(b.start))+'–'+hm(toMin(b.start)+b.hours*60)+' ('+b.hours+' h)';}
+
+function farmerHTML(){
+ var u=me();if(!ui.f)ui.f={town:u.town,radius:60,cat:'all',q:''};
+ var body;
+ if(ui.tab==='find'){
+  var f=ui.f;
+  body='<section class="card filters"><div class="field"><label for="fTown">'+t('yourLoc')+'</label><select id="fTown">'+townOpts(f.town)+'</select></div>'
+  +'<div class="field"><label for="fRadius" id="radOut">'+t('radius',{km:f.radius})+'</label><input id="fRadius" type="range" min="5" max="150" step="5" value="'+f.radius+'"></div>'
+  +'<div class="field"><label for="fCat">'+t('category')+'</label><select id="fCat"><option value="all">'+t('all')+'</option>'+Object.keys(CATS).map(function(k){return '<option value="'+k+'"'+(f.cat===k?' selected':'')+'>'+esc(tn(CATS[k]))+'</option>';}).join('')+'</select></div>'
+  +'<div class="field"><label for="fQ">'+t('searchLbl')+'</label><input id="fQ" type="search" placeholder="'+t('searchPh')+'" value="'+esc(f.q)+'"></div></section>'
+  +'<div class="countline"><b id="resCount"></b><span class="note">'+t('sortNote')+'</span></div><div id="results" class="grid"></div>';
+ }else{
+  var mine=S.bk.filter(function(b){return b.farmer===u.id;}).sort(function(a,b){return (b.date+b.start).localeCompare(a.date+a.start);});
+  body=mine.length?'<div class="list">'+mine.map(function(b){
+   var e=eqById(b.eq)||{name:'—'},v=userById(b.vendor);
+   return '<article class="card brow"><div><div class="mini" style="margin-bottom:8px">'+picHTML(e)+'</div><h3>'+esc(nm(e))+'</h3><p class="muted">'+esc(nm(v))+' · '+esc(e.area||'')+'</p><p class="num">'+when(b)+'</p></div>'
+   +'<div class="right">'+pill(b.status)+'<b class="num">'+money(b.total)+'</b><span class="note">'+t('paid')+' · '+b.id+'</span>'+(b.withOp?'<span class="pill info">'+t('operatorYes')+'</span>':'')+(b.km?'<span class="pill warn">'+t('delivYes',{km:b.km})+'</span>':'')+'</div>'
+   +'<div class="acts">'
+   +(isActive(b)?'<button class="btn sm danger" data-act="cancel" data-id="'+b.id+'">'+t('cancelBooking')+'</button>':'')+farmerExtra(b)
+   +(b.status==='completed'?(b.rating?stars(b.rating,false):'<span class="note">'+t('rateIt')+'</span>'+stars(0,true,b.id)):'')
+   +((b.status==='cancelled'||b.status==='rejected')?'<span class="note">'+t('refund',{amt:money(b.total)})+'</span>':'')
+   +'</div></article>';}).join('')+'</div>':'<div class="card empty">'+t('noBookings')+'</div>';
+ }
+ return tabsHTML([['find',t('tabFind')],['bookings',t('tabBookings')]])+'<main class="wrap dash">'+body+'</main>';
+}
+function renderResults(){
+ var f=ui.f,o=townById(f.town),q=f.q.trim().toLowerCase();
+ var list=S.eq.filter(function(e){return vendorOk(e)&&(f.cat==='all'||e.cat===f.cat)&&(!q||(e.name+' '+(e.nameTa||'')).toLowerCase().indexOf(q)>-1);})
+  .map(function(e){return {e:e,d:dist(o.lat,o.lng,e.lat,e.lng)};}).filter(function(x){return x.d<=f.radius;}).sort(function(a,b){return a.d-b.d;});
+ $('resCount').textContent=t('results',{n:list.length,town:tn(o)});
+ $('results').innerHTML=list.length?list.map(function(x){var e=x.e,v=userById(e.vendor);
+  return '<article class="card eq"><div class="thumb">'+picHTML(e)+'</div><div class="eqtop"><span class="chip">'+esc(tn(CATS[e.cat]))+'</span><span class="dot '+(e.on?'on':'off')+'">'+(e.on?t('available'):t('unavailable'))+'</span></div>'
+  +'<h3>'+esc(nm(e))+'</h3>'+tagsHTML(e)+'<p class="muted">'+esc(nm(v))+' · '+esc(e.area)+', '+esc(tn(townById(e.town)))+'</p>'
+  +'<div class="meta"><span><b class="num">'+t('kmAway',{km:x.d<1?'<1':Math.round(x.d)})+'</b></span><span>'+(e.rc?'<b>★ '+rating(e).toFixed(1)+'</b> ('+e.rc+')':t('noReviews'))+'</span></div>'
+  +'<div class="eqfoot"><span class="price num">'+money(e.rate)+'<small>'+t('perHour')+'</small></span><button class="btn primary" data-act="book" data-id="'+e.id+'"'+(e.on?'':' disabled')+'>'+t('book')+'</button></div></article>';}).join('')
+  :'<div class="card empty" style="grid-column:1/-1">'+t('noResults')+'</div>';
+}
+
+function vendorHTML(){
+ var u=me(),mine=S.bk.filter(function(b){return b.vendor===u.id;}),eqs=S.eq.filter(function(e){return e.vendor===u.id;});
+ var pend=mine.filter(function(b){return b.status==='pending';}).length;
+ var earn=mine.filter(function(b){return b.status==='completed';}).reduce(function(s,b){return s+b.sub;},0);
+ var tiles='<div class="tiles"><div class="card tile"><b class="num">'+pend+'</b><span>'+t('vStatReq')+'</span></div><div class="card tile"><b class="num">'+eqs.length+'</b><span>'+t('vStatEq')+'</span></div><div class="card tile"><b class="num">'+mine.length+'</b><span>'+t('vStatBook')+'</span></div><div class="card tile"><b class="num">'+money(earn)+'</b><span>'+t('vStatEarn')+'</span></div></div>';
+ var body;
+ if(ui.tab==='requests'){
+  var order={pending:0,confirmed:1,completed:2,rejected:3,cancelled:3};
+  var l=mine.slice().sort(function(a,b){return order[a.status]-order[b.status]||a.date.localeCompare(b.date);});
+  body=l.length?'<div class="list">'+l.map(function(b){var e=eqById(b.eq)||{name:'—'},f=userById(b.farmer);
+   return '<article class="card brow"><div><div class="mini" style="margin-bottom:8px">'+picHTML(e)+'</div><h3>'+esc(nm(e))+'</h3><p class="muted">'+t('farmer')+': '+esc(nm(f))+' · <span class="num">'+esc(f.ident||'')+'</span></p><p class="num">'+when(b)+'</p></div>'
+   +'<div class="right">'+pill(b.status)+'<b class="num">'+money(b.sub)+'</b><span class="note">'+b.id+'</span>'+(b.withOp?'<span class="pill info">'+t('operatorYes')+'</span>':'')+(b.km?'<span class="pill warn">'+t('delivYes',{km:b.km})+'</span>':'')+'</div>'
+   +'<div class="acts">'+(b.status==='pending'?'<button class="btn sm primary" data-act="accept" data-id="'+b.id+'">'+t('accept')+'</button><button class="btn sm danger" data-act="reject" data-id="'+b.id+'">'+t('reject')+'</button>':'')
+   +(b.status==='confirmed'?'<button class="btn sm primary" data-act="done" data-id="'+b.id+'">'+t('markDone')+'</button>':'')+'</div></article>';}).join('')+'</div>':'<div class="card empty">'+t('noReq')+'</div>';
+ }else if(u.status!=='active'){
+  body='<div class="card panel"><p>'+t('pendingApproval')+'</p></div>';
+ }else{
+  body='<form id="eqForm" class="card panel"><h2>'+t('addEq')+'</h2><div class="addform">'
+  +'<div class="field"><label for="eName">'+t('eqName')+'</label><input id="eName" name="name" required placeholder="'+t('eBrandPh')+'"></div><div class="field"><label for="eModel">'+t('eModel')+'</label><input id="eModel" name="model" required placeholder="'+t('eModelPh')+'"></div><div class="field"><label for="eYear">'+t('eYear')+'</label><input id="eYear" name="year" type="number" min="2000" max="'+new Date().getFullYear()+'" step="1" required value="'+new Date().getFullYear()+'"></div>'
+  +'<div class="field"><label for="eCat">'+t('category')+'</label><select id="eCat" name="cat">'+Object.keys(CATS).map(function(k){return '<option value="'+k+'">'+esc(tn(CATS[k]))+'</option>';}).join('')+'</select></div>'
+  +'<div class="field"><label for="eTown">'+t('town')+'</label><select id="eTown" name="town">'+townOpts(u.town)+'</select></div>'
+  +'<div class="field"><label for="eArea">'+t('eqArea')+'</label><input id="eArea" name="area" required></div>'
+  +'<div class="field"><label for="eOp">'+t('eOp')+'</label><input id="eOp" name="op" type="number" min="0" max="2000" step="10"></div><div class="field"><label for="eDel">'+t('eDel')+'</label><input id="eDel" name="del" type="number" min="0" max="500" step="5"></div><p class="note" style="grid-column:1/-1">'+t('eOptHint')+'</p><div class="photoField"><div class="pricebox" id="ePriceBox"></div></div>'
+  +'<div class="photoField"><label class="lbl" for="ePhoto">'+t('ePhoto')+'</label><div class="photoRow"><input id="ePhoto" type="file" accept="image/*" style="max-width:280px"><div class="thumb" id="ePrev" style="width:170px"></div></div><p class="note">'+t('photoHint')+'</p></div></div>'
+  +(ui.err?'<div class="err" role="alert">'+esc(ui.err)+'</div>':'')
+  +'<div><button class="btn primary" type="submit">'+t('save')+'</button></div></form>'
+  +(eqs.length?'<div class="card panel"><div class="tablewrap"><table><thead><tr><th>'+t('equipment')+'</th><th></th><th>'+t('rate')+'</th><th>'+t('status')+'</th><th></th></tr></thead><tbody>'
+   +eqs.map(function(e){return '<tr><td><b>'+esc(nm(e))+'</b><br><span class="note">'+esc(tn(CATS[e.cat]))+' · '+t('modelYear',{y:e.year})+' · '+esc(e.area)+', '+esc(tn(townById(e.town)))+'</span></td><td><div class="mini">'+picHTML(e)+'</div></td><td class="num">'+money(e.rate)+t('perHour')+'</td><td><span class="dot '+(e.on?'on':'off')+'">'+(e.on?t('available'):t('unavailable'))+'</span></td><td style="text-align:right;white-space:nowrap"><button class="btn sm" data-act="editEq" data-id="'+e.id+'">'+t('edit')+'</button> <label class="btn sm" style="display:inline-flex;align-items:center">'+t('changePhoto')+'<input type="file" accept="image/*" class="rowPhoto" data-id="'+e.id+'" hidden></label> '+(e.photo?'<button class="btn sm" data-act="rmPhoto" data-id="'+e.id+'">'+t('removePhoto')+'</button> ':'')+'<button class="btn sm" data-act="toggleEq" data-id="'+e.id+'">'+(e.on?t('pause'):t('resume'))+'</button> <button class="btn sm danger" data-act="delEq" data-id="'+e.id+'">'+t('remove')+'</button></td></tr>';}).join('')+'</tbody></table></div></div>'
+   :'<div class="card empty">'+t('noListings')+'</div>');
+ }
+ return tabsHTML([['requests',t('tabRequests')],['listings',t('tabListings')]])+'<main class="wrap dash">'+(u.status!=='active'?'<div class="err" style="background:var(--warn-bg);color:var(--warn)">'+t('pendingApproval')+'</div>':'')+proofPanel(u)+tiles+body+'</main>';
+}
+
+function adminHTML(){
+ var fm=S.users.filter(function(u){return u.role==='farmer';}),vd=S.users.filter(function(u){return u.role==='vendor';});
+ var fees=S.bk.filter(function(b){return b.status!=='cancelled'&&b.status!=='rejected';}).reduce(function(s,b){return s+b.fee;},0);
+ var body='';
+ var stLabel=function(u){return u.status==='blocked'?'<span class="pill bad">'+t('blockedS')+'</span>':u.status==='pending'?'<span class="pill warn">'+t('pendingS')+'</span>':'<span class="pill good">'+t('active')+'</span>';};
+ if(ui.tab==='overview'){
+  var cnt={};S.bk.forEach(function(b){var e=eqById(b.eq);if(e)cnt[e.cat]=(cnt[e.cat]||0)+1;});
+  var keys=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a];}),mx=Math.max.apply(null,keys.map(function(k){return cnt[k];}).concat([1]));
+  var wait=vd.filter(function(v){return v.status==='pending';});
+  body='<div class="tiles"><div class="card tile"><b class="num">'+fm.length+'</b><span>'+t('aFarmers')+'</span></div><div class="card tile"><b class="num">'+vd.length+'</b><span>'+t('aVendors')+'</span></div><div class="card tile"><b class="num">'+S.bk.length+'</b><span>'+t('aBookings')+'</span></div><div class="card tile"><b class="num">'+money(fees)+'</b><span>'+t('aRevenue')+'</span></div></div>'
+  +'<section class="card panel"><h2>'+t('approvals')+'</h2>'+(wait.length?wait.map(function(v){return '<div class="drow" style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><span><b>'+esc(nm(v))+'</b> <span class="note">'+esc(v.ident)+' · '+esc(tn(townById(v.town)))+'</span><br><span class="note">'+t('proof')+': '+t('proofState_'+(v.proofState||'none'))+'</span>'+(v.proof?'<br><img class="proofimg" src="'+v.proof+'" alt="'+t('proof')+'">':'')+'</span><span style="display:flex;gap:8px"><button class="btn sm primary" data-act="approveV" data-id="'+v.id+'"'+(v.proofState==='submitted'?'':' disabled')+'>'+t('approve')+'</button><button class="btn sm danger" data-act="rejectProof" data-id="'+v.id+'"'+(v.proofState==='submitted'?'':' disabled')+'>'+t('rejectProof')+'</button></span></div>';}).join(''):'<p class="muted">'+t('noApprovals')+'</p>')+'</section>'
+  +'<section class="card panel"><h2>'+t('byCategory')+'</h2><div class="bars">'+(keys.length?keys.map(function(k){return '<div class="bar"><span>'+esc(tn(CATS[k]))+'</span><i style="width:'+Math.max(4,Math.round(cnt[k]/mx*100))+'%"></i><b class="num">'+cnt[k]+'</b></div>';}).join(''):'<p class="muted">—</p>')+'</div></section>';
+ }else if(ui.tab==='users'){
+  body='<div class="card panel"><div class="tablewrap"><table><thead><tr><th>'+t('name')+'</th><th>'+t('role')+'</th><th>'+t('contact')+'</th><th>'+t('town')+'</th><th>'+t('status')+'</th><th></th></tr></thead><tbody>'
+  +S.users.filter(function(u){return u.role!=='admin';}).map(function(u){return '<tr><td><b>'+esc(nm(u))+'</b></td><td>'+t('role'+u.role.charAt(0).toUpperCase()+u.role.slice(1))+'</td><td class="num">'+esc(u.ident)+'</td><td>'+esc(tn(townById(u.town)))+'</td><td>'+stLabel(u)+'</td><td style="text-align:right;white-space:nowrap">'
+   +(u.status==='pending'?'<button class="btn sm primary" data-act="approveV" data-id="'+u.id+'"'+(u.proofState==='submitted'?'':' disabled')+'>'+t('approve')+'</button> ':'')
+   +'<button class="btn sm '+(u.status==='blocked'?'':'danger')+'" data-act="blockU" data-id="'+u.id+'">'+(u.status==='blocked'?t('unblock'):t('block'))+'</button></td></tr>';}).join('')+'</tbody></table></div></div>';
+ }else if(ui.tab==='equipment'){
+  body='<div class="card panel"><div class="tablewrap"><table><thead><tr><th>'+t('equipment')+'</th><th>'+t('vendor')+'</th><th>'+t('rate')+'</th><th>'+t('status')+'</th><th></th></tr></thead><tbody>'
+  +S.eq.map(function(e){return '<tr><td><b>'+esc(nm(e))+'</b><br><span class="note">'+esc(tn(CATS[e.cat]))+' · '+t('modelYear',{y:e.year})+' · '+esc(e.area)+', '+esc(tn(townById(e.town)))+'</span></td><td>'+esc(nm(userById(e.vendor)))+'</td><td class="num">'+money(e.rate)+t('perHour')+'</td><td><span class="dot '+(e.on?'on':'off')+'">'+(e.on?t('available'):t('unavailable'))+'</span></td><td style="text-align:right"><button class="btn sm danger" data-act="delEq" data-id="'+e.id+'">'+t('remove')+'</button></td></tr>';}).join('')+'</tbody></table></div></div>';
+ }else{
+  body='<div class="card panel"><div class="tablewrap"><table><thead><tr><th>ID</th><th>'+t('equipment')+'</th><th>'+t('farmer')+'</th><th>'+t('when')+'</th><th>'+t('amount')+'</th><th>'+t('status')+'</th></tr></thead><tbody>'
+  +S.bk.slice().reverse().map(function(b){var e=eqById(b.eq)||{name:'—'};return '<tr><td class="num">'+b.id+'</td><td>'+esc(nm(e))+'</td><td>'+esc(nm(userById(b.farmer)))+'</td><td class="num">'+when(b)+'</td><td class="num">'+money(b.total)+'</td><td>'+pill(b.status)+'</td></tr>';}).join('')+'</tbody></table></div></div>';
+ }
+ var openC=S.complaints.filter(function(c){return c.status==='open';}).length;if(ui.tab==='complaints')body=complaintsHTML();
+ return tabsHTML([['overview',t('tabOverview')],['users',t('tabUsers')],['equipment',t('tabEquipment')],['bookings',t('tabAllBookings')],['complaints',t('tabComplaints')+(openC?' ('+openC+')':'')]])+'<main class="wrap dash">'+body+'</main>';
+}
+
+function render(){
+ document.documentElement.lang=S.lang;
+ if(!S.ready){$('app').innerHTML=headerHTML()+'<main class="hero"><div class="wrap"><p style="padding:48px 0;font-size:1.05rem;color:#fff;max-width:640px">'+t(S.cfgErr||'loadingApp')+'</p></div></main>';return;}
+ var u=me(),main;
+ if(S.session&&(!u||u.status==='blocked')){if(sb)sb.auth.signOut();clearData();u=null;}
+ main=!u?authHTML():u.role==='farmer'?farmerHTML():u.role==='vendor'?vendorHTML():adminHTML();
+ $('app').innerHTML=headerHTML()+main;
+ if(u&&u.role==='farmer'&&ui.tab==='find')renderResults();updatePriceBox();
+ updatePrev();
+ renderModal();
+}
+
+function tagsHTML(e){if(!e)return '';var h='';if(e.year)h+='<span class="tag">'+t('modelYear',{y:e.year})+'</span><span class="tag">'+t('cond_'+priceFor(e.cat,e.year).cond)+'</span>';if(e.opRate>0)h+='<span class="tag">'+t('tagOp',{r:money(e.opRate)})+'</span>';if(e.delKm>0)h+='<span class="tag">'+t('tagDel',{r:money(e.delKm)})+'</span>';if((userById(e.vendor)||{}).proofState==='verified')h+='<span class="tag">'+t('verifiedOwner')+'</span>';return h?'<div class="tags">'+h+'</div>':'';}
+function updatePriceBox(){updatePriceBoxFor('ePriceBox','eCat','eYear');updatePriceBoxFor('xPriceBox','xCat','xYear');}
+function updatePriceBoxFor(boxId,catId,yrId){
+ var b=$(boxId);if(!b)return;
+ var cat=($(catId)||{}).value||'tractor',yr=parseInt(($(yrId)||{}).value,10),cy=new Date().getFullYear();
+ if(!(yr>=2000&&yr<=cy)){b.innerHTML='<span class="note">'+t('errYear',{y:cy})+'</span>';return;}
+ var p=priceFor(cat,yr);
+ b.innerHTML='<span class="lbl">'+t('autoRate')+'</span><b class="num">'+money(p.rate)+' <small style="font-size:.8rem;font-family:var(--body);font-weight:600">'+t('perHour')+'</small></b><span class="note">'+t(p.age>0?'rateWhy':'rateWhy0',{type:tn(CATS[cat]),base:money(p.base),year:yr,age:p.age,pct:p.pct})+'</span>';
+}
+
+/* ---------- delivery, weather, complaints, verification ---------- */
+function roadKm(a,b,c,d){return dist(a,b,c,d)*1.3;}
+function quote(e,m){
+ var h=m.hours>0?m.hours:0,op=(m.withOp&&e.opRate>0)?e.opRate:0,tw=townById(m.from),km=0,del=0;
+ if(m.deliver&&e.delKm>0){km=Math.max(1,Math.round(roadKm(tw.lat,tw.lng,e.lat,e.lng)));del=km*e.delKm;}
+ var rental=e.rate*h,sub=rental+op*h+del,fee=Math.round(sub*0.03);
+ return {h:h,rate:e.rate,opRate:op,opAmt:op*h,km:km,del:del,rental:rental,sub:sub,fee:fee,total:sub+fee};
+}
+var WX={};
+function loadWx(k,cb){
+ var tw=townById(k);WX[k]={loading:true,cbs:[cb]};
+ var done=function(res){var cbs=WX[k].cbs||[];WX[k]=res;cbs.forEach(function(f){try{f();}catch(x){}});};
+ try{
+  fetch('https://api.open-meteo.com/v1/forecast?latitude='+tw.lat+'&longitude='+tw.lng+'&daily=precipitation_probability_max,precipitation_sum&forecast_days=16&timezone=Asia%2FKolkata')
+   .then(function(r){if(!r.ok)throw new Error('http');return r.json();})
+   .then(function(j){var d={};j.daily.time.forEach(function(x,i){d[x]={p:j.daily.precipitation_probability_max[i],mm:j.daily.precipitation_sum[i]};});done({days:d});})
+   .catch(function(){done({failed:true,at:Date.now()});});
+ }catch(x){done({failed:true,at:Date.now()});}
+}
+function weatherHint(m){
+ var x=WX[m.from],town=tn(townById(m.from));
+ if(x&&x.failed&&Date.now()-x.at>30000){delete WX[m.from];x=null;}
+ if(!x){loadWx(m.from,function(){if(ui.modal&&ui.modal.type==='book'&&ui.modal.step===1&&ui.modal.from===m.from)updateLive();});return '<p class="note">'+t('wxLoading')+'</p>';}
+ if(x.loading)return '<p class="note">'+t('wxLoading')+'</p>';
+ if(x.failed)return '<p class="note">'+t('wxFail')+'</p>';
+ var d=x.days[m.date];
+ if(!d||d.p==null)return '<p class="note">'+t('wxFar')+'</p>';
+ var p=d.p;
+ return '<div class="hint '+(p>=60?'warn':'ok')+'">'+t(p>=60?'rainWarn':p>=30?'rainSome':'rainOk',{p:p,mm:(d.mm||0).toFixed(1),town:town})+'</div>';
+}
+function farmerExtra(b){
+ var c=S.complaints.filter(function(x){return x.booking===b.id;})[0],h='';
+ if(c)h+='<span class="pill '+(c.status==='open'?'warn':'good')+'">'+(c.status==='open'?t('cOpen'):t('cResolved'))+'</span>'+(c.note?'<span class="note">'+t('adminNote')+': '+esc(c.note)+'</span>':'');
+ else if(b.status!=='cancelled'&&b.status!=='rejected')h+='<button class="btn sm" data-act="report" data-id="'+b.id+'">'+t('report')+'</button>';
+ return h;
+}
+function complaintsHTML(){
+ var l=S.complaints.slice().reverse();
+ return l.length?'<div class="list">'+l.map(function(c){
+  var b=S.bk.filter(function(x){return x.id===c.booking;})[0],e=(b&&eqById(b.eq))||{name:'—'};
+  return '<article class="card panel"><div class="eqtop"><b>'+t('r_'+c.reason)+'</b><span class="pill '+(c.status==='open'?'warn':'good')+'">'+(c.status==='open'?t('cOpenS'):t('cResolvedS'))+'</span></div>'
+  +'<p class="muted">'+esc(c.booking)+' · '+esc(nm(e))+' · '+t('farmer')+': '+esc(nm(userById(c.farmer)))+' · '+t('vendor')+': '+esc(nm(userById(c.vendor)))+'</p><p>'+esc(c.text)+'</p>'
+  +(c.status==='open'?'<div class="field"><label for="cn_'+c.id+'">'+t('adminNote')+'</label><input id="cn_'+c.id+'"></div><div><button class="btn primary" data-act="resolve" data-id="'+c.id+'">'+t('resolve')+'</button></div>':(c.note?'<p class="note">'+t('adminNote')+': '+esc(c.note)+'</p>':''))
+  +'</article>';}).join('')+'</div>':'<div class="card empty">'+t('noComplaints')+'</div>';
+}
+function proofPanel(u){
+ if(u.status!=='pending')return '';
+ var st=u.proofState||'none',img=ui.proofTmp||u.proof;
+ return '<section class="card panel"><h2>'+t('proof')+'</h2><p class="muted">'+t('proofHint')+'</p><p><span class="pill '+({submitted:'info',rejected:'bad',verified:'good'}[st]||'warn')+'">'+t('proofState_'+st)+'</span></p>'
+ +'<div class="photoRow"><input id="vProof" type="file" accept="image/*" style="max-width:280px"><div class="thumb" id="vProofPrev" style="width:170px">'+(img?'<img src="'+img+'" alt="">':'')+'</div></div>'
+ +'<div><button class="btn primary" data-act="sendProof">'+t('proofSend')+'</button></div></section>';
+}
+function shell(title,inner){return '<div class="ov" data-act="closeModal"><div class="modal" role="dialog" aria-modal="true" aria-label="'+esc(title)+'"><div class="mh"><h2>'+esc(title)+'</h2><button type="button" class="btn sm" data-act="closeModal" aria-label="'+t('close')+'">✕</button></div>'+inner+'</div></div>';}
+function otherModal(m){
+ if(m.type==='edit'){
+  var e=eqById(m.id);if(!e)return '';
+  var cy=new Date().getFullYear();
+  return shell(t('editTitle'),'<form id="editForm"><div class="mb">'
+   +'<div class="field"><label for="xName">'+t('eqName')+'</label><input id="xName" name="name" required value="'+esc(e.brand||e.name)+'"></div>'
+   +'<div class="field"><label for="xModel">'+t('eModel')+'</label><input id="xModel" name="model" required value="'+esc(e.model||'')+'"></div>'
+   +'<div class="row3" style="grid-template-columns:1fr 1fr"><div class="field"><label for="xYear">'+t('eYear')+'</label><input id="xYear" name="year" type="number" min="2000" max="'+cy+'" required value="'+(e.year||cy)+'"></div><div class="field"><label for="xCat">'+t('category')+'</label><select id="xCat" name="cat">'+Object.keys(CATS).map(function(k){return '<option value="'+k+'"'+(k===e.cat?' selected':'')+'>'+esc(tn(CATS[k]))+'</option>';}).join('')+'</select></div></div>'
+   +'<div class="row3" style="grid-template-columns:1fr 1fr"><div class="field"><label for="xTown">'+t('town')+'</label><select id="xTown" name="town">'+townOpts(e.town)+'</select></div><div class="field"><label for="xArea">'+t('eqArea')+'</label><input id="xArea" name="area" required value="'+esc(e.area)+'"></div></div>'
+   +'<div class="row3" style="grid-template-columns:1fr 1fr"><div class="field"><label for="xOp">'+t('eOp')+'</label><input id="xOp" name="op" type="number" min="0" max="2000" step="10" value="'+(e.opRate||'')+'"></div><div class="field"><label for="xDel">'+t('eDel')+'</label><input id="xDel" name="del" type="number" min="0" max="500" step="5" value="'+(e.delKm||'')+'"></div></div>'
+   +'<p class="note">'+t('eOptHint')+'</p><div class="pricebox" id="xPriceBox"></div>'
+   +(m.err?'<div class="err" role="alert">'+esc(m.err)+'</div>':'')
+   +'</div><div class="mf"><button type="button" class="btn" data-act="closeModal">'+t('close')+'</button><button class="btn primary" type="submit">'+t('save')+'</button></div></form>');
+ }
+ if(m.type==='complaint'){
+  var b=S.bk.filter(function(x){return x.id===m.booking;})[0];if(!b)return '';
+  return shell(t('rTitle'),'<form id="complaintForm"><div class="mb"><p class="muted">'+esc(b.id)+' · '+esc(nm(eqById(b.eq)||{name:'—'}))+'</p>'
+   +'<div class="field"><label for="xReason">'+t('rReason')+'</label><select id="xReason" name="reason">'+['late','cond','price','noshow','other'].map(function(k){return '<option value="'+k+'">'+t('r_'+k)+'</option>';}).join('')+'</select></div>'
+   +'<div class="field"><label for="xText">'+t('rText')+'</label><textarea id="xText" name="text" required></textarea></div>'
+   +(m.err?'<div class="err" role="alert">'+esc(m.err)+'</div>':'')
+   +'</div><div class="mf"><button type="button" class="btn" data-act="closeModal">'+t('close')+'</button><button class="btn primary" type="submit">'+t('submit')+'</button></div></form>');
+ }
+ return '';
+}
+
+/* ---------- booking modal ---------- */
+function check(m){
+ var e=eqById(m.eq);if(!e||!e.on)return 'errNotAvail';
+ if(!(m.hours>=1&&m.hours<=12))return 'errHours';
+ if(!m.date||m.date<ymd(0))return 'errPast';
+ var s=toMin(m.start),en=s+m.hours*60,n=new Date();
+ if(m.date===ymd(0)&&s<=n.getHours()*60+n.getMinutes())return 'errPast';
+ if(en>1440)return 'errEnd';
+ if(allSlots().some(function(b){return b.eq===m.eq&&b.date===m.date&&isActive(b)&&s<toMin(b.start)+b.hours*60&&en>toMin(b.start);}))return 'errClash';
+ return '';
+}
+function timeOpts(sel){var h='';for(var m=300;m<=1200;m+=30){var v=hm(m);h+='<option value="'+v+'"'+(v===sel?' selected':'')+'>'+v+'</option>';}return h;}
+function stripHTML(m){
+ var h='';for(var i=0;i<14;i++){var d=ymd(i),dt=new Date(d+'T00:00:00');
+  var busy=allSlots().some(function(b){return b.eq===m.eq&&b.date===d&&isActive(b);});
+  h+='<button type="button" class="day'+(busy?' busy':'')+(d===m.date?' sel':'')+'" data-act="pickDay" data-d="'+d+'" aria-pressed="'+(d===m.date)+'" aria-label="'+fd(d)+', '+(busy?t('legendBooked'):t('legendFree'))+'"><span>'+dt.toLocaleDateString(loc(),{weekday:'short'})+'</span><b class="num">'+dt.getDate()+'</b></button>';}
+ return h;
+}
+function liveHTML(m){
+ var e=eqById(m.eq),er=check(m),p=quote(e,m);
+ var slots=allSlots().filter(function(b){return b.eq===m.eq&&b.date===m.date&&isActive(b);});
+ m.valid=!er;
+ return '<div class="field"><span class="lbl">'+t('availability')+'</span><div class="strip">'+stripHTML(m)+'</div><div class="legend" style="margin-top:6px"><span><i></i>'+t('legendFree')+'</span><span><i class="b"></i>'+t('legendBooked')+'</span></div></div>'
+ +(slots.length?'<p class="note">'+t('bookedSlots')+' <b class="num">'+slots.map(function(b){return hm(toMin(b.start))+'–'+hm(toMin(b.start)+b.hours*60);}).join(', ')+'</b></p>':'')
+ +weatherHint(m)+'<div class="calc num"><div><span>'+t('rentalLine',{h:p.h,r:money(e.rate)})+'</span><span>'+money(p.rental)+'</span></div>'+(p.opAmt?'<div><span>'+t('opLine',{h:p.h,r:money(p.opRate)})+'</span><span>'+money(p.opAmt)+'</span></div>':'')+(p.del?'<div><span>'+t('delLine',{km:p.km})+'</span><span>'+money(p.del)+'</span></div>':'')+'<div><span>'+t('fee')+'</span><span>'+money(p.fee)+'</span></div><div class="tot"><span>'+t('total')+'</span><span>'+money(p.total)+'</span></div></div>'
+ +(er?'<div class="err" role="alert">'+t(er)+'</div>':'');
+}
+function updateLive(){var m=ui.modal;if(!m||m.step!==1)return;$('bkLive').innerHTML=liveHTML(m);var b=$('bkNext');if(b)b.disabled=!m.valid;}
+function renderModal(){
+ var m=ui.modal,el=$('modal');
+ if(!m){el.innerHTML='';return;}if(m.type==='edit'||m.type==='complaint'){el.innerHTML=otherModal(m);updatePriceBox();return;}
+ var e=eqById(m.eq),v=userById(e.vendor),p=quote(e,m),h;
+ if(m.step===1){
+  h='<div class="mh"><h2>'+t('bookTitle',{name:esc(nm(e))})+'</h2><button class="btn sm" data-act="closeModal" aria-label="'+t('close')+'">✕</button></div><div class="mb">'
+  +'<div class="thumb'+(e.photo?' full':'')+'">'+picHTML(e)+'</div>'+tagsHTML(e)+'<p class="muted">'+esc(nm(v))+' · '+esc(e.area)+' · <b class="num">'+money(e.rate)+t('perHour')+'</b></p>'
+  +'<div class="row3"><div class="field"><label for="bkDate">'+t('date')+'</label><input id="bkDate" type="date" min="'+ymd(0)+'" value="'+m.date+'"></div>'
+  +'<div class="field"><label for="bkStart">'+t('startTime')+'</label><select id="bkStart">'+timeOpts(m.start)+'</select></div>'
+  +'<div class="field"><label for="bkHours">'+t('hours')+'</label><input id="bkHours" type="number" min="1" max="12" step="1" value="'+m.hours+'"></div></div>'
+  +(e.opRate>0?'<label class="opt"><input type="checkbox" id="bkOp"'+(m.withOp?' checked':'')+'><span>'+t('withOp',{amt:money(e.opRate)})+'</span></label>':'')+(e.delKm>0?'<label class="opt"><input type="checkbox" id="bkDel"'+(m.deliver?' checked':'')+'><span>'+t('deliverChk',{town:tn(townById(m.from)),r:money(e.delKm),km:Math.max(1,Math.round(roadKm(townById(m.from).lat,townById(m.from).lng,e.lat,e.lng)))})+'</span></label>':'')+'<div id="bkLive" style="display:grid;gap:14px"></div></div>'
+  +'<div class="mf"><button class="btn" data-act="closeModal">'+t('close')+'</button><button class="btn primary" id="bkNext" data-act="toPay">'+t('continuePay')+'</button></div>';
+ }else if(m.step===2){
+  h='<div class="mh"><h2>'+t('payTitle')+'</h2><button class="btn sm" data-act="closeModal" aria-label="'+t('close')+'">✕</button></div><div class="mb">'
+  +'<div class="calc num"><div><span>'+esc(nm(e))+'</span><span>'+fd(m.date)+' · '+m.start+' · '+m.hours+' h</span></div><div class="tot"><span>'+t('total')+'</span><span>'+money(p.total)+'</span></div></div>'
+  +'<div class="seg" role="group" style="justify-self:start"><button data-act="method" data-v="upi" aria-pressed="'+(m.method==='upi')+'">'+t('upi')+'</button><button data-act="method" data-v="card" aria-pressed="'+(m.method==='card')+'">'+t('card')+'</button></div>'
+  +(m.method==='upi'?'<div class="field"><label for="upiId">'+t('upiId')+'</label><input id="upiId" placeholder="name@bank" autocomplete="off" value="'+esc(m.upi||'')+'"></div>'
+   :'<div class="field"><label for="cardNo">'+t('cardNo')+'</label><input id="cardNo" inputmode="numeric" autocomplete="off" placeholder="0000 0000 0000 0000"></div><div class="row3" style="grid-template-columns:1fr 1fr"><div class="field"><label for="cardExp">'+t('expiry')+'</label><input id="cardExp" placeholder="MM/YY" autocomplete="off"></div><div class="field"><label for="cardCvv">'+t('cvv')+'</label><input id="cardCvv" inputmode="numeric" type="password" autocomplete="off"></div></div>')
+  +'<p class="note">'+t('demoPay')+'</p>'+(m.err?'<div class="err" role="alert">'+t(m.err)+'</div>':'')+'</div>'
+  +'<div class="mf"><button class="btn" data-act="backStep">'+t('back')+'</button><button class="btn primary" id="payBtn" data-act="pay">'+(m.busy?t('processing'):t('payNow',{amt:money(p.total)}))+'</button></div>';
+ }else{
+  h='<div class="mh"><h2>'+t('paidTitle')+'</h2><button class="btn sm" data-act="closeModal" aria-label="'+t('close')+'">✕</button></div><div class="mb"><p>'+t('paidMsg',{id:'<b>'+m.id+'</b>'})+'</p>'
+  +'<div class="calc num"><div><span>'+esc(nm(e))+'</span><span>'+fd(m.date)+' · '+m.start+'</span></div><div class="tot"><span>'+t('paid')+'</span><span>'+money(p.total)+'</span></div></div></div>'
+  +'<div class="mf"><button class="btn" data-act="closeModal">'+t('close')+'</button><button class="btn primary" data-act="goBookings">'+t('viewBookings')+'</button></div>';
+ }
+ el.innerHTML='<div class="ov" data-act="closeModal"><div class="modal" role="dialog" aria-modal="true" aria-label="'+esc(nm(e))+'">'+h+'</div></div>';
+ if(m.step===1)updateLive();
+}
+
+/* ---------- actions ---------- */
+function setBooking(id,status){var b=S.bk.filter(function(x){return x.id===id;})[0];if(b){b.status=status;save();render();}}
+var acts={
+ lang:function(el){S.lang=el.dataset.v;try{localStorage.setItem(LANGK,S.lang);}catch(e){}render();},
+ role:function(el){ui.role=el.dataset.v;ui.err='';ui.pre=null;if(ui.role==='admin')ui.mode='login';render();},
+ mode:function(){ui.mode=ui.mode==='login'?'register':'login';ui.err='';ui.pre=null;render();},
+ logout:function(){if(sb)sb.auth.signOut();clearData();ui.photo=null;ui.err='';ui.pre=null;ui.modal=null;ui.f=null;render();},
+ tab:function(el){ui.tab=el.dataset.v;ui.err='';render();reload(true);},
+ book:function(el){var e=eqById(el.dataset.id);if(!e||!e.on)return;ui.modal={type:'book',eq:e.id,step:1,date:ymd(1),start:'08:00',hours:4,method:'upi',err:'',from:(ui.f?ui.f.town:me().town),withOp:false,deliver:false};render();refreshSlots();},
+ closeModal:function(el,ev){if(el.classList.contains('ov')&&ev.target!==el)return;ui.modal=null;renderModal();},
+ pickDay:function(el){ui.modal.date=el.dataset.d;$('bkDate').value=ui.modal.date;updateLive();},
+ toPay:function(){var m=ui.modal;if(check(m))return updateLive();m.step=2;m.err='';renderModal();},
+ backStep:function(){ui.modal.step=1;ui.modal.err='';renderModal();},
+ method:function(el){ui.modal.method=el.dataset.v;ui.modal.err='';renderModal();},
+ pay:function(){
+  var m=ui.modal;if(m.busy)return;var u=me();
+  if(m.method==='upi'){var up=$('upiId').value.trim();if(!/^[a-z0-9._-]{2,}@[a-z]{2,}$/i.test(up)){m.upi=up;m.err='errUpi';return renderModal();}}
+  else{var cn=$('cardNo').value.replace(/\s/g,''),ex=$('cardExp').value.trim(),cv=$('cardCvv').value.trim();
+   if(!/^\d{13,19}$/.test(cn)||!/^(0[1-9]|1[0-2])\/\d{2}$/.test(ex)||!/^\d{3,4}$/.test(cv)){m.err='errCard';return renderModal();}}
+  var er=check(m);if(er){m.step=1;renderModal();return;}
+  m.busy=true;m.err='';renderModal();
+  setTimeout(function(){
+   var e=eqById(m.eq),p=quote(e,m),id='UR'+Date.now().toString(36).toUpperCase()+Math.floor(Math.random()*1296).toString(36).toUpperCase();
+   if(check(m)){m.busy=false;m.step=1;renderModal();return;}
+   S.bk.push({id:id,eq:e.id,farmer:u.id,vendor:e.vendor,date:m.date,start:m.start,hours:m.hours,rate:e.rate,sub:p.sub,fee:p.fee,total:p.total,status:'pending',rating:null,method:m.method,ref:'PAY'+Math.floor(100000+Math.random()*899999),rental:p.rental,opAmt:p.opAmt,withOp:p.opAmt>0,del:p.del,km:p.km});
+   sync().then(function(r){m.busy=false;if(!r.ok){m.step=1;m.err=r.clash?'errClash':'cloudErr';renderModal();return;}m.step=3;m.id=id;renderModal();});
+  },1200);
+ },
+ goBookings:function(){ui.modal=null;ui.tab='bookings';render();},
+ cancel:function(el){setBooking(el.dataset.id,'cancelled');toast(t('done'));},
+ accept:function(el){setBooking(el.dataset.id,'confirmed');},
+ reject:function(el){setBooking(el.dataset.id,'rejected');},
+ done:function(el){setBooking(el.dataset.id,'completed');},
+ rate:function(el){var b=S.bk.filter(function(x){return x.id===el.dataset.id;})[0],e=b&&eqById(b.eq),n=+el.dataset.n;if(!b||b.rating)return;b.rating=n;if(e){e.rs+=n;e.rc+=1;}save();render();},
+ editEq:function(el){ui.modal={type:'edit',id:el.dataset.id,err:''};renderModal();},
+ report:function(el){ui.modal={type:'complaint',booking:el.dataset.id,err:''};renderModal();},
+ sendProof:function(){var u=me();if(!ui.proofTmp){toast(t('errProof'));return;}u.proof=ui.proofTmp;u.proofState='submitted';u.proofPath=u.id+'/proof.jpg';ui.proofTmp=null;render();sync().then(function(r){if(r.ok)toast(t('proofSentToast'));});},
+ rejectProof:function(el){var u=userById(el.dataset.id);u.proofState='rejected';u.proof=null;u.proofPath=null;save();render();},
+ resolve:function(el){var c=S.complaints.filter(function(x){return x.id===el.dataset.id;})[0];if(!c)return;var i=$('cn_'+c.id);c.note=i?i.value.trim():'';c.status='resolved';save();render();toast(t('done'));},
+ rmPhoto:function(el){var e=eqById(el.dataset.id);if(e){e.photo=null;save();render();}},
+ toggleEq:function(el){var e=eqById(el.dataset.id);if(e){e.on=!e.on;save();render();}},
+ delEq:function(el){S.eq=S.eq.filter(function(e){return e.id!==el.dataset.id;});save();render();},
+ approveV:function(el){var u=userById(el.dataset.id);u.status='active';u.proofState='verified';save();render();},
+ blockU:function(el){var u=userById(el.dataset.id);u.status=u.status==='blocked'?'active':'blocked';save();render();}
+};
+document.addEventListener('click',function(e){var el=e.target.closest('[data-act]');if(!el)return;var f=acts[el.dataset.act];if(f)f(el,e);});
+document.addEventListener('input',function(e){
+ var id=e.target.id,v=e.target.value;
+ if(ui.f&&{fTown:1,fCat:1,fQ:1,fRadius:1}[id]){
+  if(id==='fTown')ui.f.town=v;else if(id==='fCat')ui.f.cat=v;else if(id==='fQ')ui.f.q=v;else{ui.f.radius=+v;$('radOut').textContent=t('radius',{km:v});}
+  renderResults();return;}
+ var m=ui.modal;
+ if(m&&m.step===1){if(id==='bkDate')m.date=v;else if(id==='bkStart')m.start=v;else if(id==='bkHours')m.hours=parseInt(v,10)||0;else if(id==='bkOp')m.withOp=e.target.checked;else if(id==='bkDel')m.deliver=e.target.checked;else return;updateLive();}
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ui.modal){ui.modal=null;renderModal();}});
+document.addEventListener('submit',function(e){
+ e.preventDefault();var id=e.target.id,f=new FormData(e.target);
+ if(id==='authForm'){
+  doAuth(f);return;
+ }else if(id==='editForm'){
+  var m2=ui.modal,eq=m2&&eqById(m2.id);if(!eq)return;
+  var nn=String(f.get('name')||'').trim(),mm=String(f.get('model')||'').trim(),aa=String(f.get('area')||'').trim(),yy=parseInt(f.get('year'),10),cy2=new Date().getFullYear(),cat2=String(f.get('cat'));
+  if(!nn||!mm||!aa){m2.err=t('errEq');return renderModal();}
+  if(!(yy>=2000&&yy<=cy2)){m2.err=t('errYear',{y:cy2});return renderModal();}
+  var tw2=townById(String(f.get('town')));
+  if(tw2.id!==eq.town||aa!==eq.area){var h2=0,k2=nn+aa;for(var q=0;q<k2.length;q++)h2=(h2*31+k2.charCodeAt(q))|0;eq.lat=tw2.lat+((Math.abs(h2)%240)-120)/1000;eq.lng=tw2.lng+((Math.abs(h2>>5)%240)-120)/1000;}
+  eq.brand=nn;eq.model=mm;eq.year=yy;eq.name=nn+' '+mm;eq.nameTa='';eq.cat=cat2;eq.town=tw2.id;eq.area=aa;eq.rate=priceFor(cat2,yy).rate;
+  eq.opRate=Math.max(0,parseInt(f.get('op'),10)||0);eq.delKm=Math.max(0,parseInt(f.get('del'),10)||0);
+  save();ui.modal=null;render();toast(t('saved'));
+ }else if(id==='complaintForm'){
+  var m3=ui.modal,bk3=m3&&S.bk.filter(function(x){return x.id===m3.booking;})[0],tx=String(f.get('text')||'').trim();
+  if(!bk3)return;if(tx.length<5){m3.err=t('errRText');return renderModal();}
+  S.complaints.push({id:'C'+Date.now().toString(36).toUpperCase()+Math.floor(Math.random()*1296).toString(36).toUpperCase(),booking:bk3.id,farmer:bk3.farmer,vendor:bk3.vendor,reason:String(f.get('reason')),text:tx,status:'open',note:'',date:ymd(0)});
+  save();ui.modal=null;render();toast(t('rSent'));
+ }else if(id==='eqForm'){
+  var u2=me(),n=String(f.get('name')||'').trim(),a=String(f.get('area')||'').trim(),md=String(f.get('model')||'').trim(),yr=parseInt(f.get('year'),10),cy=new Date().getFullYear();
+  if(!n||!md||!a){ui.err=t('errEq');return render();}if(!(yr>=2000&&yr<=cy)){ui.err=t('errYear',{y:cy});return render();}var r=priceFor(String(f.get('cat')),yr).rate;
+  var tw=townById(String(f.get('town'))),h=0,k=n+a;for(var i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))|0;
+  var jl=((Math.abs(h)%240)-120)/1000,jg=((Math.abs(h>>5)%240)-120)/1000;
+  S.eq.push({id:'e'+Date.now(),name:n+' '+md,brand:n,model:md,year:yr,nameTa:'',cat:String(f.get('cat')),vendor:u2.id,town:tw.id,area:a,lat:tw.lat+jl,lng:tw.lng+jg,rate:r,on:true,rs:0,rc:0,photo:ui.photo||null,opRate:Math.max(0,parseInt(f.get('op'),10)||0),delKm:Math.max(0,parseInt(f.get('del'),10)||0)});
+  ui.photo=null;
+  ui.err='';
+  save();toast(t('listed'));
+  render();
+ }
+});
+
+document.addEventListener('input',function(e){var i=e.target.id;if(i==='eCat'){updatePrev();updatePriceBox();}else if(i==='eYear'||i==='xCat'||i==='xYear')updatePriceBox();});
+document.addEventListener('change',function(e){
+ if(e.target.id==='ePhoto')readPhoto(e.target.files&&e.target.files[0]);
+ else if(e.target.id==='vProof'){resizePhoto(e.target.files&&e.target.files[0],function(d){ui.proofTmp=d;var pv=$('vProofPrev');if(pv)pv.innerHTML=d?'<img src="'+d+'" alt="">':'';});}
+ else if(e.target.classList&&e.target.classList.contains('rowPhoto')){
+  var id=e.target.dataset.id;
+  resizePhoto(e.target.files&&e.target.files[0],function(d){
+   var eq=eqById(id);if(!d||!eq)return;eq.photo=d;
+   save();
+   render();});
+ }
+});
+render();boot();
+})();
+</script>
+
+</body>
+</html>
